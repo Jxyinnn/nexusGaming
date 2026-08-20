@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nexus Gaming Strategy Hub - Access comprehensive role allocations, economy tactics, and gameplay guides for Valorant, PUBG, Honor of Kings, and CS2.">
+    <title>Nexus Gaming | Tactical & MOBA Guides</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light">
+
+    <!-- Cookie Consent Banner -->
+    <div id="guide-cookie-banner" class="cookie-banner bg-black text-white p-3 border-bottom border-warning d-none fixed-top shadow-lg" role="region" aria-label="Cookie consent banner">
+        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+            <p class="mb-2 mb-md-0 small">
+                <i class="fa-solid fa-cookie-bite text-warning me-2" aria-hidden="true"></i>
+                We use cookies to save your guide filters and bookmarked strategy pages.
+            </p>
+            <button id="accept-guide-cookies" class="btn btn-warning btn-sm px-4 fw-bold">Accept Cookies</button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-warning shadow" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning fs-3" href="home.html">
+                <i class="fa-solid fa-gamepad me-2" aria-hidden="true"></i>NEXUS GAMING
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Tournament.html">Tournaments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="TeamRanking.html">Team Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="guides.html">Game Guides</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Membership_contactus.html">Membership & Contact</a></li>
+                </ul>
+                <div class="ms-lg-3 mt-2 mt-lg-0">
+                    <span class="badge bg-warning text-dark px-3 py-2">
+                        <i class="fa-solid fa-bookmark me-1" aria-hidden="true"></i> Saved: <span id="saved-guides-count">0</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Session Tracker Alert -->
+    <div id="guide-session-alert" class="alert alert-warning alert-dismissible fade show text-center mb-0 rounded-0 d-none" role="alert">
+        <span id="session-info-text"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close session alert"></button>
+    </div>
+
+    <!-- Page Header Section -->
+    <header class="py-5 bg-black border-bottom border-secondary text-center">
+        <div class="container py-3">
+            <span class="badge bg-warning text-dark fs-6 text-uppercase px-3 py-2 mb-2 fw-bold">Strategy Database</span>
+            <h1 class="display-4 fw-bold text-uppercase text-light">Esports Roles & Tactical Guides</h1>
+            <p class="lead text-secondary max-w-75 mx-auto">
+                Comprehensive team role allocations and step-by-step gameplay tactics for Valorant, PUBG, Honor of Kings, and CS2.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Guides Section -->
+    <section id="guide-grid" class="py-5">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                <h2 class="h3 fw-bold text-uppercase border-start border-4 border-warning ps-3 mb-0">Featured Game Guides</h2>
+                <div class="btn-group mt-2 mt-sm-0" role="group" aria-label="Filter guides by game category">
+                    <button type="button" class="btn btn-outline-warning active guide-filter-btn" data-category="all" aria-pressed="true">All Games</button>
+                    <button type="button" class="btn btn-outline-warning guide-filter-btn" data-category="valorant" aria-pressed="false">Valorant</button>
+                    <button type="button" class="btn btn-outline-warning guide-filter-btn" data-category="pubg" aria-pressed="false">PUBG</button>
+                    <button type="button" class="btn btn-outline-warning guide-filter-btn" data-category="hok" aria-pressed="false">HOK</button>
+                    <button type="button" class="btn btn-outline-warning guide-filter-btn" data-category="csgo" aria-pressed="false">CS2 / CS:GO</button>
+                </div>
+            </div>
+
+            <div class="row g-4" id="guides-list-container">
+                <!-- Valorant Guide -->
+                <div class="col-md-6 col-lg-3 guide-item-card" data-game="valorant">
+                    <div class="card bg-dark text-light border-secondary h-100 guide-card">
+                        <div class="card-header bg-black text-danger fw-bold d-flex justify-content-between align-items-center">
+                            <span><i class="fa-solid fa-crosshairs me-1" aria-hidden="true"></i> VALORANT</span>
+                            <span class="badge bg-danger">Tactical FPS</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Agent Roles & Economy Tactics</h3>
+                            <p class="card-text text-secondary small">Master Duelist, Initiator, Controller, and Sentinel roles alongside round 2 economy and head-line alignment.</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-top border-secondary d-flex justify-content-between">
+                            <button class="btn btn-outline-warning btn-sm view-guide-btn" data-bs-toggle="modal" data-bs-target="#readGuideModal" data-gamekey="valorant">Read Guide</button>
+                            <button class="btn btn-outline-light btn-sm save-guide-btn" data-id="val-01" data-title="Valorant Strategy Guide" aria-label="Bookmark Valorant Strategy Guide"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PUBG Guide -->
+                <div class="col-md-6 col-lg-3 guide-item-card" data-game="pubg">
+                    <div class="card bg-dark text-light border-secondary h-100 guide-card">
+                        <div class="card-header bg-black text-warning fw-bold d-flex justify-content-between align-items-center">
+                            <span><i class="fa-solid fa-person-rifle me-1" aria-hidden="true"></i> PUBG</span>
+                            <span class="badge bg-warning text-dark">Battle Royale</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Squad Roles & Recoil Management</h3>
+                            <p class="card-text text-secondary small">IGL, Fragger, Sniper/DMR, and Scout positioning paired with Beryl M762 recoil control and hot drops.</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-top border-secondary d-flex justify-content-between">
+                            <button class="btn btn-outline-warning btn-sm view-guide-btn" data-bs-toggle="modal" data-bs-target="#readGuideModal" data-gamekey="pubg">Read Guide</button>
+                            <button class="btn btn-outline-light btn-sm save-guide-btn" data-id="pubg-01" data-title="PUBG Strategy Guide" aria-label="Bookmark PUBG Strategy Guide"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Honor of Kings Guide -->
+                <div class="col-md-6 col-lg-3 guide-item-card" data-game="hok">
+                    <div class="card bg-dark text-light border-secondary h-100 guide-card">
+                        <div class="card-header bg-black text-info fw-bold d-flex justify-content-between align-items-center">
+                            <span><i class="fa-solid fa-shield-cat me-1" aria-hidden="true"></i> HOK</span>
+                            <span class="badge bg-info text-dark">MOBA</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Lane Divisions & Arcana Setups</h3>
+                            <p class="card-text text-secondary small">Jungle, Farm, Mid, Clash, and Support roles combined with Armor Penetration Arcana and 2:00 gank paths.</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-top border-secondary d-flex justify-content-between">
+                            <button class="btn btn-outline-warning btn-sm view-guide-btn" data-bs-toggle="modal" data-bs-target="#readGuideModal" data-gamekey="hok">Read Guide</button>
+                            <button class="btn btn-outline-light btn-sm save-guide-btn" data-id="hok-01" data-title="Honor of Kings Guide" aria-label="Bookmark Honor of Kings Strategy Guide"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CS:GO Guide -->
+                <div class="col-md-6 col-lg-3 guide-item-card" data-game="csgo">
+                    <div class="card bg-dark text-light border-secondary h-100 guide-card">
+                        <div class="card-header bg-black text-success fw-bold d-flex justify-content-between align-items-center">
+                            <span><i class="fa-solid fa-bomb me-1" aria-hidden="true"></i> CS2 / CS:GO</span>
+                            <span class="badge bg-success">Esports FPS</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="h5 card-title fw-bold">Tactical Roles & AK-47 Spray</h3>
+                            <p class="card-text text-secondary small">Entry Fragger, AWPer, Support, Lurker, and IGL roles with Mirage jump-throw smokes and spray patterns.</p>
+                        </div>
+                        <div class="card-footer bg-transparent border-top border-secondary d-flex justify-content-between">
+                            <button class="btn btn-outline-warning btn-sm view-guide-btn" data-bs-toggle="modal" data-bs-target="#readGuideModal" data-gamekey="csgo">Read Guide</button>
+                            <button class="btn btn-outline-light btn-sm save-guide-btn" data-id="csgo-01" data-title="CS2 / CS:GO Guide" aria-label="Bookmark CS2 / CS:GO Strategy Guide"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patch Notes Section (REST API Call) -->
+    <section class="py-5 bg-black border-top border-secondary">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                <h2 class="h3 fw-bold text-uppercase border-start border-4 border-warning ps-3 mb-0">Live Game Patch Notes</h2>
+                <button id="fetch-patch-btn" class="btn btn-outline-warning btn-sm mt-2 mt-sm-0">
+                    <i class="fa-solid fa-arrows-rotate me-1" aria-hidden="true"></i> Fetch Notes via API
+                </button>
+            </div>
+            <div class="row g-4" id="patch-api-container">
+                <div class="text-center py-4">
+                    <div class="spinner-border text-warning" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-secondary">Loading live patch notes...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Reading Guides -->
+    <div class="modal fade" id="readGuideModal" tabindex="-1" aria-labelledby="guideModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark text-light border border-warning">
+                <div class="modal-header border-secondary">
+                    <h3 class="modal-title text-warning fw-bold h5" id="guideModalTitle">Game Strategy</h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close guide modal"></button>
+                </div>
+                <div class="modal-body" id="guideModalContent">
+                    <!-- Dynamic details injected by guides.js -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black text-secondary py-4 border-top border-secondary text-center small">
+        <div class="container">
+            <p class="mb-1">2026 Nexus Gaming Strategy Hub. All rights reserved.</p>
+            <a href="home.html" class="text-warning text-decoration-none me-3"><i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i> Return to Homepage</a>
+            <button id="clear-guide-storage" class="btn btn-link btn-sm text-secondary text-decoration-none p-0 border-0 align-baseline">Reset Saved Guides & Cookies</button>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="guides.js"></script>
+</body>
+</html>

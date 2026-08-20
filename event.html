@@ -1,0 +1,195 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTAR Games & Esports Club</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <!--Bootstrap CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--Font Awesome Icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-black">
+    <!--Bootstrap JavaScript-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-warning shadow">
+        <div class="container">
+            <!--Logo, if active logo will go home page-->
+            <a class="navbar-brand fw-bold text-warning fs-3" href="home.html">
+                <i class="fa-solid fa-gamepad me-2"></i>NEXUS GAMING
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Tournament.html">Tournaments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="TeamRanking.html">Team Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guides.html">Game Guides</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="event.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Membership_contactus.html">Membership & Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="event-nav">
+        <button onclick="window.location.href='profile.html'">My Profile</button>
+    </div>
+
+
+
+
+
+
+
+    
+    <section class="events text-light">
+        <h1>Upcoming Events</h1>
+        <br><br>
+
+        <div class="event-container">
+
+            <div class="event-card">
+                <img src="Images/wawa.jpeg" alt="Valorant Tournament" class="event-image">
+                <div class="fire-container">
+                    <img src="Images/fire.jpg" alt="fire" class="fire">
+                    <span class="hot-text">HOT NOW!!!🔥</span>
+                </div>
+
+                <div class="event-info">
+                    <span class="event-status">Registration Open</span>
+
+                    <h3>Valorant Championship</h3>
+
+                    <p>📅 25 August 2026</p>
+                    <p>⏰ 7:00 PM</p>
+                    <p>👥 32 Teams</p>
+                    <button onclick="joinEvent('Valorant Championship')"> Join Event</button>
+
+                </div>
+            </div>
+
+
+            <div class="event-card">
+                <img src="Images/cs.jpeg" alt="CS2 Tournament">
+                <div class="fire-container">
+                    <img src="Images/fire.jpg" alt="fire" class="fire">
+                    <span class="hot-text">HOT NOW!!!🔥</span>
+                </div>
+
+                <div class="event-info">
+                    <span class="event-status">Registration Open</span>
+
+                    <h3>CS2 Championship</h3>
+
+                    <p>📅 30 August 2026</p>
+                    <p>⏰ 7:00 PM</p>
+                    <p>👥 16 Teams</p>
+
+                    <button onclick="joinEvent('CS2 Championship')"> Join Event</button>
+                </div>
+            </div>
+
+
+            <div class="event-card">
+                <img src="Images/f1.webp" alt="F1 25 Tournament">
+
+                <div class="event-info">
+                    <span class="event-status">Registration Open</span>
+
+                    <h3>F1 25 Tournament</h3>
+
+                    <p>📅 5 September 2026</p>
+                    <p>⏰ 2:00 PM</p>
+                    <p>👥 23 Players</p>
+
+                    <button onclick="joinEvent('F1 25 Tournament')"> Join Event</button>
+                </div>
+            </div>
+
+
+            <div class="event-card">
+                <img src="Images/dota2.webp" alt="Dota 2 Tournament">
+
+                <div class="event-info">
+                    <span class="event-status">Registration Open</span>
+
+                    <h3>Dota 2 Tournament</h3>
+
+                    <p>📅 5 September 2026</p>
+                    <p>⏰ 2:00 PM</p>
+                    <p>👥 46 Players</p>
+
+                    <button onclick="joinEvent('Dota 2 Tournament')"> Join Event</button>
+                </div>
+            </div>
+
+
+            <div class="event-card">
+                <img src="Images/lol.webp" alt="League of Legends Tournament">
+
+                <div class="event-info">
+                    <span class="event-status">Coming Soon</span>
+
+                    <h3>League of Legends Tournament</h3>
+
+                    <p>📅 5 September 2026</p>
+                    <p>⏰ 2:00 PM</p>
+                    <p>👥 0 Players</p>
+
+                    <button class="coming-soon">Coming Soon</button>
+                </div>
+            </div>
+
+
+            <div class="event-card">
+                <img src="Images/tekkan8.jpg" alt="Tekken 8 Tournament">
+
+                <div class="event-info">
+                    <span class="event-status">Coming Soon</span>
+
+                    <h3>Tekken 8 Tournament<br> ( NEW!!! )</h3>
+
+
+                    <p>📅 5 September 2026</p>
+                    <p>⏰ 2:00 PM</p>
+                    <p>👥 0 Players</p>
+
+                    <button class="coming-soon">Coming Soon</button>
+                </div>
+            </div>
+
+
+            <div class="event-card">
+                <img src="Images/pubg.avif" alt="PUBG: Battlegrounds Tournament">
+
+                <div class="event-info">
+                    <span class="event-status">Coming Soon</span>
+
+                    <h3>PUBG: Battlegrounds Tournament</h3>
+
+                    <p>📅 5 September 2026</p>
+                    <p>⏰ 2:00 PM</p>
+                    <p>👥 0 Players</p>
+
+                    <button class="coming-soon">Coming Soon</button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

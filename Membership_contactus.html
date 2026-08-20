@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Membership and Contact Us</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0c10;
+            overflow-x: hidden;
+            color: white;
+        }
+        /*change color of placeholder and make sure if will fully visible*/
+        .form-control::placeholder{
+            color:#635151 !important;
+            opacity:1 !important;
+        }
+    </style>
+
+    <!--Bootstrap CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--Font Awesome Icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!--Bootstrap JavaScript-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-warning shadow">
+        <div class="container">
+            <!--Logo, if active logo will go home page-->
+            <a class="navbar-brand fw-bold text-warning fs-3" href="home.html">
+                <i class="fa-solid fa-gamepad me-2"></i>NEXUS GAMING
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Tournament.html">Tournaments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="TeamRanking.html">Team Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guides.html">Game Guides</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="Membership_contactus.html">Membership & Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content">
+        <header id="top" class="py-5 bg-black border-bottom border-secondary text-center">
+            <div class="container py-3">
+                <h1 class="display-4 fw-bold text-uppercase text-light">Welcome to Join Our Club</h1>
+                <a href="#contact" class="btn btn-warning mt-3">Contact Us</a>
+            </div>
+        </header>
+    </div>
+
+    <!-- Membership Form -->
+    <section class="py-5 bg-dark">
+        <div class="container">
+
+            <h3 class="fw-bold text-uppercase text-light border-start border-4 border-warning ps-3 mb-4">
+                Membership Registration
+            </h3>
+
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-body p-4">
+                    <p class="text-secondary">
+                        Please fill in your information:
+                    </p>
+                    <form onsubmit="return afterSubmit()">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input type="text" class="form-control bg-black text-light border-secondary" id="name"
+                                placeholder="Full Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Gender</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="gender" id="male" required>
+                                <label class="form-check-label" for="male">
+                                    Male
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="gender" id="female">
+                                <label class="form-check-label" for="female">
+                                    Female
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="studentId" class="form-label">
+                                Student ID
+                            </label>
+                            <input type="text" class="form-control bg-black text-light border-secondary" id="studentId"
+                                placeholder="24ABC01234" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                Email
+                            </label>
+                            <input type="email" class="form-control bg-black text-light border-secondary" id="email"
+                                placeholder="xxxxxxx@gmail.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phoneNumber" class="form-label">
+                                Phone Number
+                            </label>
+                            <input type="tel" class="form-control bg-black text-light border-secondary" id="phoneNumber"
+                                pattern="[0-9]{3}-[0-9]{7}" placeholder="012-3456789" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="favouriteGame" class="form-label">
+                                Favourite Game
+                            </label>
+                            <textarea class="form-control bg-black text-light border-secondary" id="favouriteGame"
+                                rows="3" placeholder="Enter your favourite game">
+                            </textarea>
+                        </div>
+                        <button type="submit" class="btn btn-warning fw-bold">
+                            <i class="fa-solid fa-user-plus me-1"></i>
+                            Submit
+                        </button>
+                        <button type="reset" class="btn btn-outline-light">
+                            Reset
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Contact -->
+    <!--up&down padding 5, background color, card-->
+    <section id="contact" class="py-5 bg-black border-top border-secondary">
+        <div class="container">
+            <!--font size, text uppercase, text color, border start border size, border color, padding start&size, margiin bottom&size-->
+            <h3 class="fw-bold text-uppercase text-light border-start border-4 border-warning ps-3 mb-4">
+                Contact Us
+            </h3>
+
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-body">
+                    <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:+60123456789" class="text-warning">
+                            +60123456789
+                        </a>
+                    </p>
+                    <p>
+                        <strong>Email:</strong>
+                        <a href="mailto:e-sport@gmail.com" class="text-warning">
+                            e-sport@gmail.com
+                        </a>
+                    </p>
+                    <p>
+                        <strong>Facebook:</strong>
+                        <a href="https://www.facebook.com/" class="text-warning">
+                            E-Sport Club
+                        </a>
+                    </p>
+                    <p>
+                        <strong>Instagram:</strong>
+                        <a href="https://www.instagram.com/" class="text-warning">
+                            E-Sport Club
+                        </a>
+                    </p>
+                    <a href="#top" class="btn btn-outline-warning">
+                        <i class="fa-solid fa-arrow-up me-1"></i>
+                        Back to Top
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <script>
+        function afterSubmit() {
+            var members = JSON.parse(localStorage.getItem("members")) || [];
+
+
+            var name = document.getElementById("name").value;
+            var studentID = document.getElementById("studentId").value;
+            var email = document.getElementById("email").value;
+
+            members.push({
+                name: name,
+                studentID: studentID,
+                email: email
+            })
+
+
+            if (typeof (Storage) !== "undefined") {
+                localStorage.setItem("members", JSON.stringify(members));
+            }
+
+            alert("Thank you for your submissiom!");
+            window.location.href = "home.html";
+
+            return false;
+        }
+    </script>
+</body>
+
+</html>

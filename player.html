@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Player Profiles</title>
+
+    <!--Bootstrap CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--Font Awesome Icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 50px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background-color: #0d0d0d;
+            color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        header,
+        nav,
+        .navbar {
+            background-color: #000000 !important;
+            border-bottom: 1px solid #2b1111 !important;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ffffff 0%, #e7ff7d 50%, #ff0022 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 10px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            filter: drop-shadow(0 0 15px rgba(255, 0, 34, 0.4));
+        }
+
+        /* Back Button */
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 10px auto;
+            padding: 8px 22px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #e7ff7d;
+            background: rgba(255, 51, 68, 0.05);
+            border: 1px solid#e7ff7d;
+            border-radius: 6px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 51, 68, 0.1);
+        }
+
+        .back-button:hover {
+            background: #e7ff7d;
+            color: #000000;
+            box-shadow: 0 0 20px rgba(255, 51, 68, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Team Card */
+        .team {
+            display: none;
+            position: relative;
+            background: #161616;
+            border: 1px solid #2d2d2d;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.8),
+                0 0 15px rgba(255, 0, 34, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .team:hover {
+            transform: translateY(-5px);
+            border-color: #e7ff7d !important;
+            box-shadow: 0 10px 25px -5px rgba(255, 0, 34, 0.3),
+                0 0 20px rgba(255, 51, 68, 0.2);
+        }
+
+        .team h2 {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-left: 5px solid #e7ff7d;
+            padding-left: 12px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+            border: 1px solid #2d2d2d;
+            table-layout: fixed;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #121212;
+        }
+
+        th {
+            background-color: #080808;
+            color: #e7ff7d;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 14px 16px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 2px solid #2d2d2d;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        td {
+            background-color: #161616;
+            color: #e0e0e0;
+            padding: 12px 16px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid #222222;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tr:hover td {
+            background-color: rgba(255, 51, 68, 0.08);
+            color: #ffffff;
+        }
+
+        /* Responsive Mobile Style */
+        @media (max-width: 900px) {
+            body {
+                padding: 20px;
+            }
+
+            .team {
+                width: 100%;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            table {
+                min-width: 500px;
+                table-layout: auto;
+            }
+
+            .team {
+                overflow-x: auto;
+            }
+
+            th,
+            td {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!--Bootstrap JavaScript-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-warning shadow">
+        <div class="container">
+            <!--Logo, if active logo will go home page-->
+            <a class="navbar-brand fw-bold text-warning fs-3" href="home.html">
+                <i class="fa-solid fa-gamepad me-2"></i>NEXUS GAMING
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Tournament.html">Tournaments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="TeamRanking.html">Team Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guides.html">Game Guides</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Membership_contactus.html">Membership & Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <h1>Player Profiles</h1>
+    <a id="backButton" class="back-button" href="team.html"> Back to Team Profile</a>
+
+    <!-- Team Haha -->
+    <div id="haha" class="team">
+
+        <h2>Team Haha - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Wahaha</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>wahaha@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Haha-V</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>hahav@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Haha-C</td>
+                <td>22</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>hahac@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Haha-H</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>hahah@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Haha-K</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>hahak@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Xixi -->
+    <div id="xixi" class="team">
+
+        <h2>Team Xixi - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Xixi-P</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>xixip@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Xixi-L</td>
+                <td>22</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>xixil@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Xixi-X</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>xixix@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Xixi-Y</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>xixiy@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Xixi-Z</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>xixiz@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Tiger -->
+    <div id="tiger" class="team">
+
+        <h2>Team Tiger - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Tiger-Zyro</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>tigerzyro@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Tiger-Pro</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>tigerpro@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Tiger-Kiro</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>tigerkiro@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Tiger-Vyn</td>
+                <td>21</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>tigervyn@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Tiger-Nox</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>tigernox@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team King -->
+    <div id="king" class="team">
+
+        <h2>Team King - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>King-Xero</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>kingxero@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>King-Kaze</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>kingkaze@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>King-Ryx</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>kingryx@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>King-Zero</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>kingzero@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>King-Vexx</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>kingvexx@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Diamond -->
+    <div id="diamond" class="team">
+
+        <h2>Team Diamond - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Diamond-L</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>diamondl@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Diamond-U</td>
+                <td>20</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>diamondu@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Diamond-T</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>diamondt@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Diamond-V</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>diamondv@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Diamond-W</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>diamondw@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Green -->
+    <div id="green" class="team">
+
+        <h2>Team Green - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Green-Basil</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>greenbasil@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Green-Olive</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>greenolive@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Green-Mint</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>greenmint@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Green-Lime</td>
+                <td>21</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>greenlime@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Blue -->
+    <div id="blue" class="team">
+
+        <h2>Team Blue - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Baby Blue</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>babyblue@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Berry Blue</td>
+                <td>21</td>
+                <td>Female</td>
+                <td>FAFB</td>
+                <td>berryblue@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Sky Blue</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>skyblue@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Navy Blue</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>navyblue@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Red -->
+    <div id="red" class="team">
+
+        <h2>Team Red - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Apple Red</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>applered@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Wine Red</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>winered@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Ruby Red</td>
+                <td>20</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>rubyred@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Rose Red</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>rosered@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Purple -->
+    <div id="purple" class="team">
+
+        <h2>Team Purple - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Orchid</td>
+                <td>21</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>orchid@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Lilac</td>
+                <td>20</td>
+                <td>Female</td>
+                <td>FAFB</td>
+                <td>lilac@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Lavender</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>lavender@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Grape</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>grape@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Top -->
+    <div id="top" class="team">
+
+        <h2>Team Top - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Top-Light Blue</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>toplightblue@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Top-Yellow</td>
+                <td>20</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>topyellow@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Top-Purple</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>toppurple@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Top-Red</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>topred@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!-- Team Orange -->
+    <div id="orange" class="team">
+
+        <h2>Team Orange - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Ginger</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>ginger@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Apricot</td>
+                <td>21</td>
+                <td>Female</td>
+                <td>FAFB</td>
+                <td>apricot@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Fire</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>fire@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Honey</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>honey@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Grey -->
+    <div id="grey" class="team">
+
+        <h2>Team Grey - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Davr Grey</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>davrgrey@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Space Grey</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>spacegrey@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Dove Grey</td>
+                <td>22</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>dovegrey@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Pastel Grey</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>pastelgrey@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Black -->
+    <div id="black" class="team">
+
+        <h2>Team Black - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Rich Black</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>richblack@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Smokey Black</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>smokeyblack@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Warm Black</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>warmblack@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Jet Black</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>jetblack@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Dragon -->
+    <div id="dragon" class="team">
+
+        <h2>Team Dragon - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Dragon-K</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>dragonk@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Dragon-L</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>dragonl@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Dragon-P</td>
+                <td>20</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>dragonp@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Dragon-Q</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>dragonq@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Dragon-X</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>dragonx@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Card -->
+    <div id="card" class="team">
+
+        <h2>Team Card - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Card-Diamond</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>carddiamond@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Card-Ace</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>cardace@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Card-Heart</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>cardheart@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Card-Spade</td>
+                <td>21</td>
+                <td>Female</td>
+                <td>FEd</td>
+                <td>cardspade@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Card-Club</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>cardclub@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Yellow -->
+    <div id="yellow" class="team">
+
+        <h2>Team Yellow - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Lemon Yellow</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>lemonyellow@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Light Yellow</td>
+                <td>20</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>lightyellow@gutar.my</td>
+            </tr>
+
+            <tr>
+                <td>Mustard Yellow</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>mustardyellow@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Beige</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>beige@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Canary Yellow</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>canaryyellow@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Bear -->
+    <div id="bear" class="team">
+
+        <h2>Team Bear - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Bear-C</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>bearc@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Bear-A</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>beara@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Bear-B</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>bearb@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Bear-D</td>
+                <td>21</td>
+                <td>Female</td>
+                <td>FEd</td>
+                <td>beard@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Bear-E</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>beare@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+
+    <!-- Team Ace -->
+    <div id="ace" class="team">
+
+        <h2>Team Ace - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Ace-1</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>ace1@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Ace-2</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>ace2@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Ace-3</td>
+                <td>20</td>
+                <td>Female</td>
+                <td>FAFB</td>
+                <td>ace3@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Ace-4</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>ace4@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Ace-5</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>ace5@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!-- Team Mouse -->
+    <div id="mouse" class="team">
+
+        <h2>Team Mouse - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Mouse-C</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>mousec@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Mouse-V</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>mousev@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Mouse-N</td>
+                <td>22</td>
+                <td>Female</td>
+                <td>FICT</td>
+                <td>mousen@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Mouse-M</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>mousem@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Mouse-Q</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>mouseq@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!-- Team Lion -->
+    <div id="lion" class="team">
+
+        <h2>Team Lion - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Lion Gold</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>liongold@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Lion King</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>lionking@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Lion Big</td>
+                <td>20</td>
+                <td>Male</td>
+                <td>FAFB</td>
+                <td>lionbig@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Lion Small</td>
+                <td>21</td>
+                <td>Female</td>
+                <td>FEd</td>
+                <td>lionsmall@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Lion Lion</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>lionlion@utar.my</td>
+            </tr>
+        </table>
+
+    </div>
+
+    <!-- Team Star -->
+    <div id="star" class="team">
+
+        <h2>Team Star - Players Details</h2>
+
+        <table>
+            <tr>
+                <th>Player</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Faculty</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>Star-1</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>star1@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Star-2</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>star2@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Star-3</td>
+                <td>20</td>
+                <td>Female</td>
+                <td>FAFB</td>
+                <td>star3@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Star-4</td>
+                <td>22</td>
+                <td>Male</td>
+                <td>FEd</td>
+                <td>star4@utar.my</td>
+            </tr>
+
+            <tr>
+                <td>Star-5</td>
+                <td>21</td>
+                <td>Male</td>
+                <td>FICT</td>
+                <td>star5@utar.my</td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        var teams = document.querySelectorAll(".team");
+        var backButton = document.getElementById("backButton");
+
+        function showTeam() {
+            var teamID = window.location.hash.substring(1);
+
+            teams.forEach(function (team) {
+                team.style.display = "none";
+            });
+
+            var selectedTeam = document.getElementById(teamID);
+
+            if (selectedTeam) {
+                selectedTeam.style.display = "block";
+                if (backButton) {
+                    backButton.href = "team.html#" + teamID;
+                }
+            } else {
+                if (backButton) {
+                    backButton.href = "team.html";
+                }
+            }
+        }
+
+        window.addEventListener("load", showTeam);
+        window.addEventListener("hashchange", showTeam);
+    </script>
+
+</body>
+
+</html>

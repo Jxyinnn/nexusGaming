@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Games</title>
+    <style>
+        .game {
+            display: flex;
+        }
+        .game-info {
+            display: none;
+            padding:10px;
+            font-size: 20px;
+            background-color: hsla(359, 90%, 0%, 0.5);
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: darken;
+            color: white;
+        }
+
+        .game-info>img {
+            opacity: 0.6;
+            filter: blur(2px);
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!--Bootstrap CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--Font Awesome Icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!--Bootstrap JavaScript-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-warning shadow">
+        <div class="container">
+            <!--Logo, if active logo will go home page-->
+            <a class="navbar-brand fw-bold text-warning fs-3" href="home.html">
+                <i class="fa-solid fa-gamepad me-2"></i>NEXUS GAMING
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="Games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Tournament.html">Tournaments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="TeamRanking.html">Team Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guides.html">Game Guides</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Membership_contactus.html">Membership & Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="top" class="py-5 bg-black border-bottom border-secondary text-center">
+        <div class="container py-3">
+            <h1 class="display-4 fw-bold text-uppercase text-light">About Games</h1>
+            <p class="lead text-secondary max-w-75 mx-auto">
+                Provides key information about each game and learn about the game's background, genre and main features.
+            </p>
+        </div>
+    </header>
+
+    <div class="allgame bg-black border-secondary shadow py-3">
+        <div class="game">
+            <img src="Images/valorant.jpg" alt="Valorant">
+            <div class="game-info" style="background-image:url('Images/valorant_background.png');">
+                <h3><u>Valorant</u></h3>
+                <p><strong>Developer: </strong>Riot Games</p>
+                <p><strong>Genre: </strong>First-Person Shooter(FPS)</p>
+                <p><strong>Mode: </strong>Multiplayer</p>
+                <p><strong>Release Date: </strong>June 2,2020</p>
+                <p>VALORANT is a 5v5 tactical FPS developed by Riot Games. Players choose different agents with unique
+                    abilities and work together to attack or defend objectives.The game focuses on teamwork, strategy
+                    and
+                    accurate shooting.</p>
+            </div>
+        </div>
+        <div class="game">
+            <img src="Images/pubgGame.png" alt="PUBG">
+            <div class="game-info" style="background-image:url('Images/PUBG_background.png');">
+                <h3><u>PlayerUnknown's Battlegrounds(PUBG)</u></h3>
+                <p><strong>Developer: </strong>PUBG Studios</p>
+                <p><strong>Publisher: </strong>Krafton</p>
+                <p><strong>Genre: </strong>Battle Royale</p>
+                <p><strong>Players: </strong>Up to 100 players</p>
+                <p><strong>Release Date: </strong>December 2017</p>
+                <p>PUBG is a battle royale shooter where up to 100 players fight to become the last person or team
+                    standing.
+                    Players parachute onto a map, collect weapons and equipment, and compete against other players. The
+                    safe
+                    zone gradually shrinks, making the battle more intense. Players can play solo, duo or squad.</p>
+            </div>
+        </div>
+        <div class="game">
+            <img src="Images/HOK.png" alt="HOK">-
+            <div class="game-info" style="background-image:url('Images/HOK_background.png');">
+                <h3><u>Honor of Kings(HOK)</u></h3>
+                <p><strong>Developer: </strong>TiMi Studio Group</p>
+                <p><strong>Publisher: </strong>Tencent Games</p>
+                <p><strong>Genre: </strong>Multiplayer Online Battle Arena(MOBA)</p>
+                <p><strong>Mode: </strong>Multiplayer</p>
+                <p><strong>Release Date: </strong>October 25,2015</p>
+                <p>Honor of Kings is a MOBA game where players control heroes with unique abilities and work together to
+                    defeat the opposing team. Players gain experience and gold to upgrade abilities and purchase items.
+                    The
+                    main objective is to destroy enemy turrets and their base crystal.</p>
+            </div>
+        </div>
+        <div class="game">
+            <img src="Images/CSGO.jpg" alt="CSGO">
+            <div class="game-info" style="background-image:url('Images/CSGO_background.png');">
+                <h3><u>Counter-Strike:Global Offensive(CS:GO)</u></h3>
+                <p><strong>Developer: </strong>Valve & Hidden Path Entertainment</p>
+                <p><strong>Genre: </strong>Tactical First-Person Shooter(FPS)</p>
+                <p><strong>Mode: </strong>Multiplayer</p>
+                <p><strong>Release Date: </strong>August 21,2012</p>
+                <p>CS:GO is a tactical FPS where two teams compete to complete objectives such as planting or defusing a
+                    bomb. Players earn money from each round to purchase weapons and equipment. With different game
+                    modes
+                    and a strong focus on teamwork, strategy and accurate shooting, CS:GO became a popular competitive
+                    esports game.</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            //show and hide game infomation
+            $(".game").hover(function () {
+                $(this).find(".game-info").slideToggle();
+            });
+        });
+    </script>
+
+</body>
+
+</html>

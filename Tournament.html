@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tournament Banner</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            background-color: #121212;
+            color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        header,
+        nav,
+        .navbar {
+            background-color: #000000 !important;
+            border-bottom: 1px solid rgba(255, 193, 7, 1) !important;
+        }
+
+        h2 {
+            color: #ffffff;
+            border-left: 5px solid #ffc107;
+            padding-left: 12px;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .section-label {
+            color: #ffc107;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* Ongoing Tournament Panel & Video */
+        .ongoing-container {
+            display: flex;
+            gap: 25px;
+            align-items: stretch;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .PUBG {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex: 1;
+            min-width: 320px;
+            padding: 18px;
+            background: #1e1e1e;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .PUBG:hover {
+            border-color: #ffc107 !important;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.15);
+        }
+
+        .PUBG img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #333;
+        }
+
+        .PUBG table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .PUBG th {
+            font-weight: 600;
+            color: #ffc107;
+            padding: 6px 10px 6px 0;
+            text-align: left;
+            width: 30%;
+        }
+
+        .PUBG td {
+            padding: 6px 5px;
+            color: #e0e0e0;
+        }
+
+        .live-video {
+            flex: 1.2;
+            min-width: 340px;
+            background: #1e1e1e;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            padding: 18px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .live-video:hover {
+            border-color: #ffc107 !important;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.15);
+        }
+
+        .live-title {
+            color: #dc3545;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .live-video iframe {
+            width: 100%;
+            height: 220px;
+            border: none;
+            border-radius: 6px;
+        }
+
+        /* Live Status Block */
+        .live-status {
+            background: #1e1e1e;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .live-status-title {
+            color: #ffc107;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        #apiTime {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        #apiStatus {
+            margin-top: 6px;
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        /* Live Standings Table */
+        .standings {
+            max-height: 320px;
+            overflow-y: auto;
+            width: 100%;
+            background: #1e1e1e;
+            border-radius: 8px;
+            border: 1px solid #333333;
+            scrollbar-width: thin;
+            scrollbar-color: #ffc107 #1e1e1e;
+        }
+
+        .standings table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .standings th {
+            background: #000000;
+            color: #ffc107;
+            padding: 14px 10px;
+            text-align: center;
+            vertical-align: middle;
+            font-weight: 600;
+            border-bottom: 1px solid #333333;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .standings td {
+            padding: 12px 10px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid #2c2c2c;
+            color: #e0e0e0;
+        }
+
+        .standings tr:hover {
+            background: rgba(255, 193, 7, 0.05);
+        }
+
+        /* Upcoming Match Countdown Banner */
+        .countdown {
+            position: relative;
+            width: 100%;
+            padding: 50px 20px;
+            background-color: #1e1e1e;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            text-align: center;
+            box-sizing: border-box;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .countdown:hover {
+            border-color: #ffc107 !important;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.15);
+        }
+
+        .countdown-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .countdown-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(18, 18, 18, 0.7) 0%, rgba(18, 18, 18, 0.95) 100%);
+            z-index: 2;
+        }
+
+        .countdown-logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            height: 50px;
+            width: auto;
+            z-index: 3;
+        }
+
+        .countdown-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .countdown h3 {
+            color: #ffc107;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .countdown h4 {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .countdown p {
+            color: #a0a0a0;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        #countdown {
+            color: #ffc107;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 193, 7, 0.4);
+        }
+
+        /* Upcoming Matches Grid */
+        .upcoming {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .match-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .match-card {
+            background: #1e1e1e;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .match-card:hover {
+            transform: translateY(-4px);
+            border-color: #ffc107 !important;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.15);
+        }
+
+        .match-number {
+            display: inline-block;
+            background-color: #ffc107;
+            color: #000000;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            align-self: center;
+        }
+
+        .teams {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 12px 0;
+        }
+
+        .vs {
+            color: #ffc107;
+            margin: 0 8px;
+            font-weight: 800;
+            font-style: italic;
+        }
+
+        .match-date {
+            color: #a0a0a0;
+            line-height: 1.5;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .details {
+            display: none;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .match-details {
+            width: 100% !important;
+            table-layout: fixed;
+            border-collapse: collapse;
+            background: #121212 !important;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .match-details th,
+        .match-details td {
+            padding: 10px 12px !important;
+            vertical-align: middle !important;
+            font-size: 13px;
+        }
+
+        .match-details th {
+            width: 35%;
+            color: #ffc107 !important;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .match-details td {
+            color: #e0e0e0 !important;
+            text-align: left;
+        }
+
+        .match-details tr {
+            border-bottom: 1px solid #222222;
+        }
+
+        .match-details tr:last-child {
+            border-bottom: none;
+        }
+
+        /* Universal Buttons */
+        .button {
+            display: inline-block;
+            padding: 8px 18px;
+            background: transparent;
+            color: #ffc107;
+            border: 1px solid #ffc107;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            background: #ffc107;
+            color: #000000;
+            box-shadow: 0 0 10px rgba(255, 193, 7, 0.4);
+        }
+
+        /* Past Tournament Table */
+        .history {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid #333333;
+            background: #1e1e1e;
+        }
+
+        .history table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+
+        .history th {
+            background: #000000;
+            color: #ffc107;
+            padding: 14px 15px;
+            text-align: center;
+            vertical-align: middle;
+            font-weight: 600;
+            border-bottom: 1px solid #333333;
+        }
+
+        .history td {
+            padding: 14px 15px;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid #2c2c2c;
+            color: #e0e0e0;
+        }
+
+        .history tr:hover {
+            background: rgba(255, 193, 7, 0.05);
+        }
+
+        .history td:last-child {
+            color: #ffc107;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            .PUBG,
+            .live-video {
+                flex: 100%;
+            }
+
+            .countdown-logo {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-warning shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning fs-3" href="home.html">
+                <i class="fa-solid fa-gamepad me-2"></i>NEXUS GAMING
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="Tournament.html">Tournaments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="TeamRanking.html">Team Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guides.html">Game Guides</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Membership_contactus.html">Membership & Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-5 bg-black border-bottom border-secondary text-center">
+        <div class="container py-3">
+            <h1 class="display-4 fw-bold text-uppercase text-light">Tournament Banner</h1>
+            <p class="lead text-secondary max-w-75 mx-auto">
+                Join our latest e-sport competitions and follow our team's journey.
+            </p>
+        </div>
+    </header>
+
+    <div class="container py-4">
+
+        <h2>ONGOING TOURNAMENT</h2>
+
+        <div class="ongoing-container">
+            <div class="PUBG">
+                <div>
+                    <img src="Images/pubg1.JPEG" alt="PUBG">
+                </div>
+                <div style="flex-grow: 1;">
+                    <table>
+                        <tr>
+                            <th>Round</th>
+                            <td>:</td>
+                            <td>Semi Final</td>
+                        </tr>
+                        <tr>
+                            <th>Match</th>
+                            <td>:</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <th>Teams</th>
+                            <td>:</td>
+                            <td>15 Teams</td>
+                        </tr>
+                        <tr>
+                            <th>Map</th>
+                            <td>:</td>
+                            <td>Erangel</td>
+                        </tr>
+                        <tr>
+                            <th>Status</th>
+                            <td>:</td>
+                            <td style="color:#ff3333; font-weight:bold;">● LIVE</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="live-video">
+                <div class="live-title">
+                    🔴 LIVE MATCH
+                </div>
+
+                <a href="https://www.youtube.com/watch?v=oYZTXnAyvCI" target="_blank" class="button btn-sm">
+                    <i class="fa-brands fa-youtube me-1"></i> Watch on YouTube
+                </a>
+
+                <iframe src="https://www.youtube.com/embed/oYZTXnAyvCI" title="PUBG Live Match"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+        <div class="live-status">
+            <div class="live-status-title">
+                LIVE DATA
+            </div>
+            <div>
+                Malaysia Time: <span id="apiTime">Loading...</span>
+            </div>
+            <div id="apiStatus">
+                Connecting to REST API...
+            </div>
+        </div>
+
+        <h2>LIVE STANDINGS</h2>
+        <div class="standings">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Teams</th>
+                        <th>Kills</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody id="standingsBody">
+                    <tr>
+                        <td>1</td>
+                        <td>Green</td>
+                        <td>13</td>
+                        <td>22</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Blue</td>
+                        <td>11</td>
+                        <td>19</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Dragon</td>
+                        <td>11</td>
+                        <td>18</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Card</td>
+                        <td>10</td>
+                        <td>16</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Red</td>
+                        <td>9</td>
+                        <td>15</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Yellow</td>
+                        <td>6</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Purple</td>
+                        <td>5</td>
+                        <td>8</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Top</td>
+                        <td>3</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Star</td>
+                        <td>3</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Bear</td>
+                        <td>3</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Orange</td>
+                        <td>2</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td>Grey</td>
+                        <td>2</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td>Black</td>
+                        <td>0</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td>Ace</td>
+                        <td>0</td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>Mouse</td>
+                        <td>0</td>
+                        <td>0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2>UPCOMING MATCH</h2>
+
+        <div class="countdown">
+            <img src="Images/valorantBackground.JPEG" alt="Background" class="countdown-bg">
+            <div class="countdown-overlay"></div>
+            <img src="Images/valorant1.PNG" alt="Valorant Logo" class="countdown-logo">
+
+            <div class="countdown-content">
+                <h3>UTAR E-SPORT CHAMPIONSHIP 2026</h3>
+                <h4>Game : Valorant</h4>
+                <p>Next Match: 20 October 2026 | 10:00 a.m.</p>
+                <p id="countdown">Loading...</p>
+            </div>
+        </div>
+
+        <div class="upcoming mt-4" id="upcoming">
+            <div class="match-container">
+                <div class="match-card">
+                    <div>
+                        <div class="match-number">MATCH 01</div>
+                        <div class="teams">
+                            Team Haha <span class="vs">VS</span> Team Xixi
+                        </div>
+                        <div class="match-date">
+                            20 October 2026<br>10:00 AM
+                        </div>
+                    </div>
+
+                    <div>
+                        <input class="button" type="button" value="View Details" onclick="showDetails('match1')">
+                        <div class="details" id="match1">
+                            <table class="match-details">
+                                <tr>
+                                    <th>Game</th>
+                                    <td>:</td>
+                                    <td>Valorant</td>
+                                </tr>
+                                <tr>
+                                    <th>Match</th>
+                                    <td>:</td>
+                                    <td>Team Haha vs Team Xixi</td>
+                                </tr>
+                                <tr>
+                                    <th>Date</th>
+                                    <td>:</td>
+                                    <td>20 October 2026</td>
+                                </tr>
+                                <tr>
+                                    <th>Time</th>
+                                    <td>:</td>
+                                    <td>10:00 AM</td>
+                                </tr>
+                                <tr>
+                                    <th>Format</th>
+                                    <td>:</td>
+                                    <td>5 VS 5</td>
+                                </tr>
+                                <tr>
+                                    <th>Venue</th>
+                                    <td>:</td>
+                                    <td>UTAR Block K</td>
+                                </tr>
+                                <tr>
+                                    <th>Teams Details</th>
+                                    <td>:</td>
+                                    <td>
+                                    <td>
+                                        <div class="d-flex flex-column gap-2 align-items-start">
+                                            <a href="team.html#haha"><input class="button" type="button"
+                                                    value="Team Haha"></a>
+                                            <a href="team.html#xixi"><input class="button" type="button"
+                                                    value="Team Xixi"></a>
+                                        </div>
+                                    </td>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-container">
+                <div class="match-card">
+                    <div>
+                        <div class="match-number">MATCH 02</div>
+                        <div class="teams">
+                            Team Bear <span class="vs">VS</span> Team Lion
+                        </div>
+                        <div class="match-date">
+                            20 October 2026<br>5:00 PM
+                        </div>
+                    </div>
+
+                    <div>
+                        <input class="button" type="button" value="View Details" onclick="showDetails('match2')">
+                        <div class="details" id="match2">
+                            <table class="match-details">
+                                <tr>
+                                    <th>Game</th>
+                                    <td>:</td>
+                                    <td>Valorant</td>
+                                </tr>
+                                <tr>
+                                    <th>Match</th>
+                                    <td>:</td>
+                                    <td>Team Bear vs Team Lion</td>
+                                </tr>
+                                <tr>
+                                    <th>Date</th>
+                                    <td>:</td>
+                                    <td>20 October 2026</td>
+                                </tr>
+                                <tr>
+                                    <th>Time</th>
+                                    <td>:</td>
+                                    <td>5:00 PM</td>
+                                </tr>
+                                <tr>
+                                    <th>Format</th>
+                                    <td>:</td>
+                                    <td>5 VS 5</td>
+                                </tr>
+                                <tr>
+                                    <th>Venue</th>
+                                    <td>:</td>
+                                    <td>UTAR Block K</td>
+                                </tr>
+                                <tr>
+                                    <th>Teams Details</th>
+                                    <td>:</td>
+                                    <td>
+                                    <td>
+                                        <div class="d-flex flex-column gap-2 align-items-start">
+                                            <a href="team.html#bear"><input class="button" type="button"
+                                                    value="Team Bear"></a>
+                                            <a href="team.html#lion"><input class="button" type="button"
+                                                    value="Team Lion"></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2>PAST TOURNAMENT HISTORY</h2>
+        <div class="history">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tournament Name</th>
+                        <th>Game</th>
+                        <th>Date</th>
+                        <th>Winner</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Utar CS:GO Arena Masters 2025</td>
+                        <td>Counter-Strike : Global Offensive</td>
+                        <td>12 December 2025</td>
+                        <td>Team Ace</td>
+                    </tr>
+                    <tr>
+                        <td>Utar HOK Cup 2025</td>
+                        <td>Honor Of King</td>
+                        <td>20 November 2025</td>
+                        <td>Team Tiger</td>
+                    </tr>
+                    <tr>
+                        <td>Utar E-Sport Championship 2025</td>
+                        <td>Valorant</td>
+                        <td>12 July 2025</td>
+                        <td>Team Haha</td>
+                    </tr>
+                    <tr>
+                        <td>PUBG Campus League 2025</td>
+                        <td>PUBG</td>
+                        <td>6 March 2025</td>
+                        <td>Team Green</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black text-secondary py-4 border-top border-secondary text-center small mt-5">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 Nexus Gaming Strategy Hub. All rights reserved.</p>
+            <a href="home.html" class="text-warning text-decoration-none me-3"><i
+                    class="fa-solid fa-arrow-left me-1"></i> Return to Homepage</a>
+            <button id="clear-guide-storage" class="btn btn-link btn-sm text-secondary text-decoration-none">Reset Saved
+                Guides & Cookies</button>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function simulateLiveUpdates() {
+            let rows = Array.from(document.querySelectorAll('#standingsBody tr'));
+
+            let teamsData = rows.map(row => {
+                let cells = row.children;
+                return {
+                    name: cells[1].textContent.trim(),
+                    kills: parseInt(cells[2].textContent) || 0,
+                    points: parseInt(cells[3].textContent) || 0
+                };
+            });
+
+            teamsData.forEach(team => {
+                if (Math.random() > 0.6) {
+                    let addedKills = Math.floor(Math.random() * 2) + 1;
+                    team.points += addedKills;
+                }
+            });
+
+            teamsData.sort((a, b) => b.points - a.points || b.kills - a.kills);
+
+            let newHtml = teamsData.map((team, index) => `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${team.name}</td>
+                <td>${team.kills}</td>
+                <td>${team.points}</td>
+            </tr>
+        `).join('');
+
+            $('#standingsBody').html(newHtml);
+        }
+
+        setInterval(simulateLiveUpdates, 5000);
+
+        $(document).ready(function () {
+            $("#apiStatus").hide();
+
+            $.ajax({
+                url: "https://worldtimeapi.org/api/timezone/Asia/Kuala_Lumpur",
+                type: "GET",
+                dataType: "json",
+                success: function (data) {
+                    var apiDate = new Date(data.datetime);
+                    startClock(apiDate);
+                },
+                error: function () {
+                    startClock(new Date());
+                }
+            });
+
+            function startClock(dateObj) {
+                updateTime(dateObj);
+                setInterval(function () {
+                    dateObj.setSeconds(dateObj.getSeconds() + 1);
+                    updateTime(dateObj);
+                }, 1000);
+            }
+
+            function updateTime(dateObj) {
+                var formattedTime = dateObj.toLocaleString("en-MY", {
+                    dateStyle: "medium",
+                    timeStyle: "medium"
+                });
+                $("#apiTime").text(formattedTime);
+            }
+        });
+
+        function showDetails(matchId) {
+
+            var details = document.getElementById(matchId);
+
+            if (details.style.display === "block") {
+                details.style.display = "none";
+            }
+            else {
+                details.style.display = "block";
+            }
+        }
+
+        var targetDate = new Date("October 20, 2026 10:00:00").getTime();
+
+        setInterval(function () {
+            var now = new Date().getTime();
+            var distance = targetDate - now;
+
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+            var minutes = Math.floor((distance / (1000 * 60)) % 60);
+            var seconds = Math.floor((distance / 1000) % 60);
+
+            document.getElementById("countdown").innerHTML =
+                days + " Days " +
+                hours + " Hours " +
+                minutes + " Minutes " +
+                seconds + " Seconds";
+        }, 1000);
+    </script>
+</body>
+
+</html>

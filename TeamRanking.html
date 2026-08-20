@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Nexus Gaming Strategy Hub - Comprehensive Team Rankings across Valorant, PUBG, Honor of Kings, and CS2.">
+    <title>Nexus Gaming | Team Rankings</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #0b0e14;
+            color: #e2e8f0;
+        }
+
+        .ranking-card {
+            background-color: #121721;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .ranking-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .ranking-card[data-game="Valorant"]:hover {
+            border-color: rgba(220, 53, 69, 0.4);
+        }
+
+        .ranking-card[data-game="HOK"]:hover {
+            border-color: rgba(13, 202, 240, 0.4);
+        }
+
+        .ranking-card[data-game="CS:GO"]:hover {
+            border-color: rgba(25, 135, 84, 0.4);
+        }
+
+        .ranking-card[data-game="PUBG"]:hover {
+            border-color: rgba(255, 193, 7, 0.4);
+        }
+
+        .table-custom {
+            margin-bottom: 0;
+            color: #cbd5e1;
+            vertical-align: middle;
+        }
+
+        .table-custom th {
+            background-color: #0b0e14 !important;
+            color: #94a3b8 !important;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+            padding: 12px 8px;
+            white-space: nowrap;
+        }
+
+        .table-custom td {
+            background-color: #121721;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 12px 10px;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .table-custom tbody tr:hover td {
+            background-color: rgba(255, 255, 255, 0.04) !important;
+            color: #ffffff !important;
+        }
+
+        .teamName {
+            color: #ffffff !important;
+            font-weight: 700;
+        }
+
+        .totalPoints {
+            color: #ffc107 !important;
+            font-weight: 800;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1rem !important;
+        }
+
+        .game-badge {
+            background: rgba(13, 202, 240, 0.12);
+            color: #0dcaf0 !important;
+            border: 1px solid rgba(13, 202, 240, 0.3);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            font-size: 0.8rem;
+        }
+
+        .rule-card {
+            background: linear-gradient(145deg, #161b22, #0d1117);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+        }
+
+        .table-scroll-container {
+            max-height: 420px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #64748b #0b0e14;
+        }
+
+        .search-input-group .form-control {
+            background-color: #121721;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f1f5f9;
+        }
+
+        .search-input-group .form-control:focus {
+            background-color: #121721;
+            border-color: #ffc107;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.25);
+            color: #ffffff;
+        }
+
+        .search-input-group .input-group-text {
+            background-color: #121721;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #ffc107;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-light">
+
+    <!-- Cookie Banner -->
+    <div id="guide-cookie-banner"
+        class="cookie-banner bg-black text-white p-3 border-bottom border-warning d-none fixed-top shadow-lg">
+        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+            <p class="mb-2 mb-md-0 small">
+                <i class="fa-solid fa-cookie-bite text-warning me-2"></i>
+                We use cookies to save your site preferences and strategy bookmarks.
+            </p>
+            <button id="accept-guide-cookies" class="btn btn-warning btn-sm px-4 fw-bold">Accept Cookies</button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-warning shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-warning fs-3" href="home.html">
+                <i class="fa-solid fa-gamepad me-2"></i>NEXUS GAMING
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Tournament.html">Tournaments</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="TeamRanking.html">Team Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guides.html">Game Guides</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Membership_contactus.html">Membership & Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="py-5 bg-black border-bottom border-secondary text-center">
+        <div class="container py-3">
+            <h1 class="display-4 fw-bold text-uppercase text-light">Esports Team Rankings</h1>
+            <p class="lead text-secondary max-w-75 mx-auto">
+                Real-time standings and performance stats across Valorant, Honor of Kings, CS2, and PUBG.
+            </p>
+        </div>
+    </header>
+
+    <main class="py-5">
+        <div class="container">
+
+            <!-- Ranking System Rules -->
+            <div class="mb-5">
+                <h2 class="h4 fw-bold text-uppercase border-start border-4 border-warning ps-3 mb-4">Ranking System
+                    Rules</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="rule-card p-4 h-100 shadow-sm">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <img src="Images/valorant1.png" alt="Valorant"
+                                    class="rounded bg-dark p-1 border border-secondary" width="40" height="40" />
+                                <img src="Images/hok1.jpeg" alt="HOK"
+                                    class="rounded bg-dark p-1 border border-secondary" width="40" height="40" />
+                                <img src="Images/csgo1.jpeg" alt="CSGO"
+                                    class="rounded bg-dark p-1 border border-secondary" width="40" height="40" />
+                                <span class="fw-bold text-light ms-auto">Match Scoring</span>
+                            </div>
+
+                            <hr class="border-secondary my-2">
+                            <div class="d-flex justify-content-between py-1"><span class="text-secondary">Win
+                                    Match:</span> <span class="badge bg-success">+ 3 PTS</span></div>
+                            <div class="d-flex justify-content-between py-1"><span class="text-secondary">Draw
+                                    Match:</span> <span class="badge bg-warning text-dark">+ 1 PTS</span></div>
+                            <div class="d-flex justify-content-between py-1"><span class="text-secondary">Loss
+                                    Match:</span> <span class="badge bg-danger">0 PTS</span></div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="rule-card p-4 h-100 shadow-sm">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <img src="Images/pubg1.jpeg" alt="PUBG"
+                                    class="rounded bg-dark p-1 border border-secondary" width="40" height="40" />
+                                <span class="fw-bold text-light">PUBG Scoring</span>
+                            </div>
+
+                            <hr class="border-secondary my-2">
+                            <div class="text-center py-3">
+                                <div class="text-warning fw-bold fs-5 mb-1">Total Points Formula</div>
+                                <div class="text-secondary small">Placement Points + Kill Points</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-5 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="p-3 bg-dark border border-secondary rounded shadow-sm">
+                        <div class="text-warning fw-bold fs-4"><i class="fa-solid fa-users me-2"></i>21</div>
+                        <div class="small text-secondary text-uppercase fw-semibold">Active Teams</div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="p-3 bg-dark border border-secondary rounded shadow-sm">
+                        <div class="text-warning fw-bold fs-4"><i class="fa-solid fa-gamepad me-2"></i>4</div>
+                        <div class="small text-secondary text-uppercase fw-semibold">Esports Games</div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="p-3 bg-dark border border-secondary rounded shadow-sm">
+                        <div class="text-warning fw-bold fs-4"><i class="fa-solid fa-trophy me-2"></i>Team Star</div>
+                        <div class="small text-secondary text-uppercase fw-semibold">Current Leader</div>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="p-3 bg-dark border border-secondary rounded shadow-sm">
+                        <div class="text-warning fw-bold fs-4"><i class="fa-solid fa-fire me-2"></i>46 PTS</div>
+                        <div class="small text-secondary text-uppercase fw-semibold">Highest Score</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row g-3 align-items-end mb-5 text-center">
+                <div class="col-4">
+                    <div class="p-3 p-md-4 bg-dark border border-secondary rounded shadow-lg"
+                        style="background: linear-gradient(180deg, #1e1e1e 0%, #121212 100%);">
+                        <div class="fs-1 text-secondary mb-2"><i class="fa-solid fa-medal"></i></div>
+                        <h5 class="fw-bold text-light my-1 h6-sm">Team Dragon</h5>
+                        <span class="badge bg-secondary mb-2">2ND PLACE</span>
+                        <div class="text-warning fw-bold">44 PTS</div>
+                    </div>
+                </div>
+
+                <div class="col-4">
+                    <div class="p-3 p-md-4 bg-dark border border-warning rounded shadow-lg"
+                        style="background: linear-gradient(180deg, #2a2208 0%, #121212 100%); transform: translateY(-10px);">
+                        <div class="fs-1 text-warning mb-2"><i class="fa-solid fa-crown"></i></div>
+                        <h4 class="fw-bold text-warning my-1 h5-sm">Team Star</h4>
+                        <span class="badge bg-warning text-dark mb-2 fw-bold">1ST PLACE</span>
+                        <div class="fs-4 fw-bold text-light">46 PTS</div>
+                    </div>
+                </div>
+
+                <div class="col-4">
+                    <div class="p-3 p-md-4 bg-dark border border-secondary rounded shadow-lg"
+                        style="background: linear-gradient(180deg, #1e1e1e 0%, #121212 100%);">
+                        <div class="fs-1 mb-2" style="color: #cd7f32;"><i class="fa-solid fa-award"></i></div>
+                        <h5 class="fw-bold text-light my-1 h6-sm">Team Green</h5>
+                        <span class="badge bg-secondary mb-2">3RD PLACE</span>
+                        <div class="text-warning fw-bold">28 PTS</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Overall Team Ranking -->
+            <div class="mb-5">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+                    <div>
+                        <h2 class="h4 fw-bold text-uppercase border-start border-4 border-warning ps-3 mb-1">Overall
+                            Team Ranking</h2>
+                        <p class="text-secondary small mb-0 ms-3">Calculated dynamically across all active game
+                            disciplines.</p>
+                    </div>
+
+                    <div class="search-input-group input-group" style="max-width: 300px;">
+                        <span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" id="searchTeam" class="form-control" placeholder="Search Team...">
+                    </div>
+
+                </div>
+
+                <div class="ranking-card table-scroll-container">
+
+                    <table class="table table-custom text-center align-middle" id="overallTable">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Team Name</th>
+                                <th>Games Joined</th>
+                                <th>Total Points</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- Game Team Rankings -->
+            <h2 class="h4 fw-bold text-uppercase border-start border-4 border-warning ps-3 mb-4" id="gameranking">Game
+                Team Rankings</h2>
+
+            <div class="row g-4">
+                <!-- Valorant -->
+                <div class="col-12 col-xl-6">
+                    <div class="ranking-card border-danger-subtle p-3" data-game="Valorant">
+                        <div class="d-flex align-items-center justify-content-between mb-3 px-2">
+                            <span class="fw-bold text-danger h5 mb-0"><i
+                                    class="fa-solid fa-crosshairs me-2"></i>VALORANT</span>
+                            <span class="badge bg-danger">Tactical FPS</span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-custom text-center align-middle rankingTable">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Team</th>
+                                        <th>Won</th>
+                                        <th>Drawn</th>
+                                        <th>Lost</th>
+                                        <th>PTS</th>
+                                        <th>Action</th>
+                                    </tr>
+
+                                </thead>
+                                <tbody>
+
+                                    <tr>
+                                        <td>1</td>
+                                        <td class="teamName">Team Haha</td>
+                                        <td>8</td>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td class="totalPoints">25</td>
+                                        <td><a href="team.html#haha"
+                                                class="btn btn-outline-danger btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>2</td>
+                                        <td class="teamName">Team Xixi</td>
+                                        <td>7</td>
+                                        <td>2</td>
+                                        <td>2</td>
+                                        <td class="totalPoints">23</td>
+                                        <td><a href="team.html#xixi"
+                                                class="btn btn-outline-danger btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>3</td>
+                                        <td class="teamName">Team Yellow</td>
+                                        <td>6</td>
+                                        <td>1</td>
+                                        <td>4</td>
+                                        <td class="totalPoints">19</td>
+                                        <td><a href="team.html#yellow"
+                                                class="btn btn-outline-danger btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>4</td>
+                                        <td class="teamName">Team Lion</td>
+                                        <td>5</td>
+                                        <td>2</td>
+                                        <td>4</td>
+                                        <td class="totalPoints">17</td>
+                                        <td><a href="team.html#lion"
+                                                class="btn btn-outline-danger btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>5</td>
+                                        <td class="teamName">Team Bear</td>
+                                        <td>4</td>
+                                        <td>1</td>
+                                        <td>6</td>
+                                        <td class="totalPoints">13</td>
+                                        <td><a href="team.html#bear"
+                                                class="btn btn-outline-danger btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOK -->
+                <div class="col-12 col-xl-6">
+                    <div class="ranking-card border-info-subtle p-3" data-game="HOK">
+                        <div class="d-flex align-items-center justify-content-between mb-3 px-2">
+                            <span class="fw-bold text-info h5 mb-0"><i class="fa-solid fa-shield-cat me-2"></i>HONOR OF
+                                KINGS</span>
+                            <span class="badge bg-info text-dark">MOBA</span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-custom text-center align-middle rankingTable">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Team</th>
+                                        <th>Won</th>
+                                        <th>Drawn</th>
+                                        <th>Lost</th>
+                                        <th>PTS</th>
+                                        <th>Action</th>
+                                    </tr>
+
+                                </thead>
+                                <tbody>
+
+                                    <tr>
+                                        <td>1</td>
+                                        <td class="teamName">Team Tiger</td>
+                                        <td>9</td>
+                                        <td>0</td>
+                                        <td>2</td>
+                                        <td class="totalPoints">27</td>
+                                        <td><a href="team.html#tiger"
+                                                class="btn btn-outline-info btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>2</td>
+                                        <td class="teamName">Team Dragon</td>
+                                        <td>7</td>
+                                        <td>2</td>
+                                        <td>2</td>
+                                        <td class="totalPoints">23</td>
+                                        <td><a href="team.html#dragon"
+                                                class="btn btn-outline-info btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>3</td>
+                                        <td class="teamName">Team Mouse</td>
+                                        <td>6</td>
+                                        <td>1</td>
+                                        <td>4</td>
+                                        <td class="totalPoints">19</td>
+                                        <td><a href="team.html#mouse"
+                                                class="btn btn-outline-info btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>4</td>
+                                        <td class="teamName">Team Star</td>
+                                        <td>5</td>
+                                        <td>1</td>
+                                        <td>5</td>
+                                        <td class="totalPoints">16</td>
+                                        <td><a href="team.html#star"
+                                                class="btn btn-outline-info btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>5</td>
+                                        <td class="teamName">Team Lion</td>
+                                        <td>3</td>
+                                        <td>2</td>
+                                        <td>6</td>
+                                        <td class="totalPoints">11</td>
+                                        <td><a href="team.html#lion"
+                                                class="btn btn-outline-info btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CS2 -->
+                <div class="col-12 col-xl-6">
+                    <div class="ranking-card border-success-subtle p-3" data-game="CS:GO">
+                        <div class="d-flex align-items-center justify-content-between mb-3 px-2">
+                            <span class="fw-bold text-success h5 mb-0"><i class="fa-solid fa-bomb me-2"></i>CS2 /
+                                CS:GO</span>
+                            <span class="badge bg-success">Esports FPS</span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-custom text-center align-middle rankingTable">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Team</th>
+                                        <th>Won</th>
+                                        <th>Drawn</th>
+                                        <th>Lost</th>
+                                        <th>PTS</th>
+                                        <th>Action</th>
+                                    </tr>
+
+                                </thead>
+                                <tbody>
+
+                                    <tr>
+                                        <td>1</td>
+                                        <td class="teamName">Team Ace</td>
+                                        <td>10</td>
+                                        <td>0</td>
+                                        <td>1</td>
+                                        <td class="totalPoints">30</td>
+                                        <td><a href="team.html#ace"
+                                                class="btn btn-outline-success btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>2</td>
+                                        <td class="teamName">Team Star</td>
+                                        <td>8</td>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td class="totalPoints">25</td>
+                                        <td><a href="team.html#star"
+                                                class="btn btn-outline-success btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>3</td>
+                                        <td class="teamName">Team King</td>
+                                        <td>7</td>
+                                        <td>1</td>
+                                        <td>3</td>
+                                        <td class="totalPoints">22</td>
+                                        <td><a href="team.html#king"
+                                                class="btn btn-outline-success btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>4</td>
+                                        <td class="teamName">Team Diamond</td>
+                                        <td>5</td>
+                                        <td>2</td>
+                                        <td>4</td>
+                                        <td class="totalPoints">17</td>
+                                        <td><a href="team.html#diamond"
+                                                class="btn btn-outline-success btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>5</td>
+                                        <td class="teamName">Team Card</td>
+                                        <td>4</td>
+                                        <td>1</td>
+                                        <td>6</td>
+                                        <td class="totalPoints">13</td>
+                                        <td><a href="team.html#card"
+                                                class="btn btn-outline-success btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PUBG -->
+                <div class="col-12 col-xl-6">
+                    <div class="ranking-card border-warning-subtle p-3" data-game="PUBG">
+                        <div class="d-flex align-items-center justify-content-between mb-3 px-2">
+                            <span class="fw-bold text-warning h5 mb-0"><i
+                                    class="fa-solid fa-person-rifle me-2"></i>PUBG</span>
+                            <span class="badge bg-warning text-dark">Battle Royale</span>
+                        </div>
+
+                        <div class="table-scroll-container">
+                            <table class="table table-custom text-center align-middle pubgRanking">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Team</th>
+                                        <th>Placement</th>
+                                        <th>Kills</th>
+                                        <th>PTS</th>
+                                        <th>Action</th>
+                                    </tr>
+
+                                </thead>
+                                <tbody>
+
+                                    <tr>
+                                        <td>1</td>
+                                        <td class="teamName">Team Green</td>
+                                        <td>1st = 15</td>
+                                        <td>13</td>
+                                        <td class="totalPoints">28</td>
+                                        <td><a href="team.html#green"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>2</td>
+                                        <td class="teamName">Team Blue</td>
+                                        <td>2nd = 12</td>
+                                        <td>11</td>
+                                        <td class="totalPoints">23</td>
+                                        <td><a href="team.html#blue"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>3</td>
+                                        <td class="teamName">Team Dragon</td>
+                                        <td>3rd = 10</td>
+                                        <td>11</td>
+                                        <td class="totalPoints">21</td>
+                                        <td><a href="team.html#dragon"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>4</td>
+                                        <td class="teamName">Team Card</td>
+                                        <td>8</td>
+                                        <td>10</td>
+                                        <td class="totalPoints">18</td>
+                                        <td><a href="team.html#card"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>5</td>
+                                        <td class="teamName">Team Red</td>
+                                        <td>6</td>
+                                        <td>9</td>
+                                        <td class="totalPoints">15</td>
+                                        <td><a href="team.html#red"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>6</td>
+                                        <td class="teamName">Team Yellow</td>
+                                        <td>4</td>
+                                        <td>6</td>
+                                        <td class="totalPoints">10</td>
+                                        <td><a href="team.html#yellow"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>7</td>
+                                        <td class="teamName">Team Purple</td>
+                                        <td>3</td>
+                                        <td>5</td>
+                                        <td class="totalPoints">8</td>
+                                        <td><a href="team.html#purple"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>8</td>
+                                        <td class="teamName">Team Top</td>
+                                        <td>2</td>
+                                        <td>3</td>
+                                        <td class="totalPoints">5</td>
+                                        <td><a href="team.html#top"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>9</td>
+                                        <td class="teamName">Team Star</td>
+                                        <td>2</td>
+                                        <td>3</td>
+                                        <td class="totalPoints">5</td>
+                                        <td><a href="team.html#star"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>10</td>
+                                        <td class="teamName">Team Bear</td>
+                                        <td>1</td>
+                                        <td>3</td>
+                                        <td class="totalPoints">4</td>
+                                        <td><a href="team.html#bear"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>11</td>
+                                        <td class="teamName">Team Orange</td>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td class="totalPoints">3</td>
+                                        <td><a href="team.html#orange"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>12</td>
+                                        <td class="teamName">Team Grey</td>
+                                        <td>1</td>
+                                        <td>2</td>
+                                        <td class="totalPoints">3</td>
+                                        <td><a href="team.html#grey"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>13</td>
+                                        <td class="teamName">Team Black</td>
+                                        <td>1</td>
+                                        <td>0</td>
+                                        <td class="totalPoints">1</td>
+                                        <td><a href="team.html#black"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>14</td>
+                                        <td class="teamName">Team Ace</td>
+                                        <td>1</td>
+                                        <td>0</td>
+                                        <td class="totalPoints">1</td>
+                                        <td><a href="team.html#ace"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>15</td>
+                                        <td class="teamName">Team Mouse</td>
+                                        <td>0</td>
+                                        <td>0</td>
+                                        <td class="totalPoints">0</td>
+                                        <td><a href="team.html#mouse"
+                                                class="btn btn-outline-warning btn-sm py-1 px-2 fw-semibold">Detail</a>
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-secondary py-4 border-top border-secondary text-center small">
+        <div class="container">
+            <p class="mb-1">&copy; 2026 Nexus Gaming Strategy Hub. All rights reserved.</p>
+            <a href="home.html" class="text-warning text-decoration-none me-3"><i
+                    class="fa-solid fa-arrow-left me-1"></i> Return to Homepage</a>
+            <button id="clear-guide-storage"
+                class="btn btn-link btn-sm text-secondary text-decoration-none p-0 border-0 align-baseline">Reset Saved
+                Guides & Cookies</button>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            function calculateOverallRanking() {
+                var teamsData = {};
+
+                $("[data-game]").each(function () {
+                    var gameName = $(this).attr("data-game");
+
+                    $(this).find("tbody tr").each(function () {
+                        var teamName = $(this).find(".teamName").text().trim();
+                        var pointsText = $(this).find(".totalPoints").text().trim();
+                        var points = parseInt(pointsText, 10) || 0;
+
+                        if (teamName) {
+                            if (!teamsData[teamName]) {
+                                teamsData[teamName] = {
+                                    games: [],
+                                    totalPoints: 0
+                                };
+                            }
+                            teamsData[teamName].totalPoints += points;
+
+                            if (gameName && !teamsData[teamName].games.includes(gameName)) {
+                                teamsData[teamName].games.push(gameName);
+                            }
+                        }
+                    });
+                });
+
+                var sortedTeams = [];
+                for (var teamName in teamsData) {
+                    sortedTeams.push({
+                        name: teamName,
+                        games: teamsData[teamName].games.join(", "),
+                        totalPoints: teamsData[teamName].totalPoints
+                    });
+                }
+
+                sortedTeams.sort(function (a, b) {
+                    if (b.totalPoints !== a.totalPoints) {
+                        return b.totalPoints - a.totalPoints;
+                    }
+                    return a.name.localeCompare(b.name);
+                });
+
+                var $tbody = $("#overallTable tbody");
+                $tbody.empty();
+
+                $.each(sortedTeams, function (index, team) {
+                    var rank = index + 1;
+                    var rowHtml = "<tr>" +
+                        "<td><span class='badge bg-dark border border-secondary text-warning fw-bold'>" + rank + "</span></td>" +
+                        "<td class='teamName'>" + team.name + "</td>" +
+                        "<td><span class='game-badge'>" + team.games + "</span></td>" +
+                        "<td class='totalPoints'>" + team.totalPoints + "</td>" +
+                        "</tr>";
+                    $tbody.append(rowHtml);
+                });
+            }
+
+            calculateOverallRanking();
+
+            $("#searchTeam").on("keyup", function () {
+                var searchValue = $(this).val().toLowerCase();
+
+                $("#overallTable tbody tr").each(function () {
+                    var teamName = $(this).find(".teamName").text().toLowerCase();
+
+                    if (teamName.includes(searchValue)) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>

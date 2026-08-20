@@ -1,0 +1,82 @@
+/* Custom Gaming Aesthetic Styles */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0b0c10;
+    overflow-x: hidden;
+}
+
+/* Cookie Banner Styling */
+.cookie-banner {
+    z-index: 1080;
+}
+
+/* Hero Section Background & Overlays */
+.hero-section {
+    min-height: 75vh;
+    background: linear-gradient(rgba(11, 12, 16, 0.8), rgba(11, 12, 16, 0.9)), 
+                url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+}
+
+/* Interactive Card Effects */
+.pillar-card, .announcement-card {
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pillar-card:hover, .announcement-card:hover {
+    transform: translateY(-7px);
+    border-color: #dc3545 !important;
+    box-shadow: 0 8px 20px rgba(220, 53, 69, 0.25);
+}
+
+/* Custom Table Styling */
+.table-dark {
+    --bs-table-bg: #12141c;
+}
+
+/* Responsive Utilities */
+.max-w-75 {
+    max-width: 75%;
+}
+
+@media (max-width: 768px) {
+    .max-w-75 {
+        max-width: 100%;
+    }
+    .hero-section {
+        min-height: 60vh;
+    }
+}
+
+/* Footer Links & Hover States */
+.footer-links a, .hover-danger {
+    transition: color 0.2s ease-in-out;
+}
+
+.footer-links a:hover, .hover-danger:hover {
+    color: #dc3545 !important;
+}
+
+/* Sponsor Card Hover Animation */
+.sponsor-card {
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sponsor-card:hover {
+    transform: translateY(-5px);
+    border-color: #dc3545 !important;
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.3);
+}
+
+/* Custom Styles for Nexus Gaming Vault */
+
+/* Hover Animations for Cards */
+.guide-card {
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.guide-card:hover {
+    transform: translateY(-6px);
+    border-color: #ffc107 !important;
+    box-shadow: 0 6px 18px rgba(255, 193, 7, 0.25);
+}

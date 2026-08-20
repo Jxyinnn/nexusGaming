@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Team Profiles</title>
+
+    <!--Bootstrap CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--Font Awesome Icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+    body {
+        margin: 0;
+        padding: 30px 50px;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background-color: #121212;
+        color: #f8f9fa;
+        overflow-x: hidden;
+    }
+
+    header, nav, .navbar {
+        background-color: #000000 !important;
+        border-bottom: 1px solid #333333 !important;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 42px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: #ffffff;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+    }
+
+    /* Team Card Layout */
+    .team {
+        position: relative; 
+        background: #1e1e1e; 
+        border: 1px solid #333333; 
+        border-radius: 8px;
+        padding: 25px;
+        margin: 30px auto;
+        max-width: 900px;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        transition: all 0.3s ease;
+    }
+
+    .team:hover {
+        transform: translateY(-5px);
+        border-color: #e7ff7d !important; 
+        box-shadow: 0 0 15px rgba(255, 193, 7, 0.15);
+    }
+
+    .team h2 {
+        color: #ffffff; 
+        font-weight: 700;
+        font-size: 24px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        border-left: 5px solid #e7ff7d;
+        padding-left: 12px;
+        margin-top: 0;
+        margin-bottom: 20px;
+    }
+
+    .teamInfo {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin: 20px 0;
+    }
+
+    .teamInfo img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        background-color: #000000; 
+        border-radius: 6px;
+        padding: 5px;
+        border: 1px solid #333333;
+    }
+
+    /* Team Info Table */
+    .teamInfo table {
+        border-collapse: collapse;
+    }
+
+    .teamInfo td {
+        padding: 6px 12px;
+        color: #e0e0e0;
+    }
+
+    .teamInfo td b {
+        color: #d5ee66;
+    }
+
+    /* Members Section */
+    .members h3,
+    .achievement h3 {
+        color: #ffb078; 
+        margin-top: 25px;
+        font-weight: 700;
+        font-size: 18px;
+        text-transform: uppercase;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .members table {
+        width: 100%;
+        margin-top: 15px;
+        border-collapse: collapse;
+        border: 1px solid #333333;               
+        table-layout: fixed;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #1e1e1e;
+    }
+
+    .members th {
+        background-color: #000000;  
+        color: #ffc107;             
+        font-weight: 600;
+        padding: 12px 15px;
+        text-align: center;
+        vertical-align: middle;
+        border: none;               
+        border-bottom: 1px solid #333333; 
+    }
+
+    .members td {
+        background-color: #1e1e1e; 
+        color: #e0e0e0;
+        padding: 12px 15px;
+        text-align: center;
+        vertical-align: middle;
+        border: none;              
+        border-bottom: 1px solid #2c2c2c; 
+        word-break: break-word;
+    }
+
+    .members tr:hover td {
+        background-color: rgba(255, 193, 7, 0.05); 
+    }
+
+    /* Achievement */
+    .achievement {
+        background-color: #000000; 
+        border-left: 4px solid #ffc107; 
+        padding: 15px 20px;
+        margin-top: 25px;
+        border-radius: 6px;
+        border: 1px solid #333333;
+        border-left-color: #ffc107;
+    }
+
+    .achievement h3 {
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    .achievement p {
+        margin: 6px 0;
+        color: #e0e0e0;
+    }
+
+    /* Buttons Style */
+    .button, .card-back-btn {
+        display: inline-block;
+        padding: 6px 16px;       
+        font-size: 13px;         
+        background: transparent; 
+        color: #ffc107;
+        border: 1px solid #ffc107;
+        border-radius: 4px;       
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .button:hover, .card-back-btn:hover {
+        background: #ffc107;
+        color: #000000;
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.4);
+    }
+
+    .card-top-btns {
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        display: flex;
+        gap: 8px; 
+        z-index: 10;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 900px) {
+        body {
+            padding: 20px;
+        }
+
+        .team {
+            width: 100%;
+            padding: 20px;
+        }
+
+        .card-top-btns {
+            position: static;
+            margin-bottom: 15px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .teamInfo {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .teamInfo img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .members {
+            overflow-x: auto;
+        }
+
+        .members table {
+            min-width: 500px;
+            table-layout: auto; 
+        }
+    }
+</style>
+
+</head>
+
+<body>
+    <!--Bootstrap JavaScript-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <h1>Team Profiles</h1>
+
+    <!--Team Haha-->
+
+    <div id="haha" class="team">
+        
+        <div class="card-top-btns">
+            <a href="Tournament.html#upcoming" class="card-back-btn">← Tournament</a>
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Haha</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamhaha.jpeg" alt="Team Haha">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Haha</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>Valorant</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Wahaha</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <!-- Team Members Haha -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#haha"><input class="button" type="button" value="Player Details"></a></h3>
+            
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Wahaha</td>
+                    <td>Duelist</td>
+                </tr>
+
+                <tr>
+                    <td>Haha-V</td>
+                    <td>Controller</td>
+                </tr>
+
+                <tr>
+                    <td>Haha-C</td>
+                    <td>Initiator</td>
+                </tr>
+
+                <tr>
+                    <td>Haha-H</td>
+                    <td>Sentinel</td>
+                </tr>
+
+                <tr>
+                    <td>Haha-K</td>
+                    <td>Duelist</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p> Champion UTAR E-Sport Championship 2025</p>
+            <p> Champion UTAR E-Sport Championship 2024</p>
+        </div>
+    </div>
+
+    <!-- Team Xixi -->
+
+    <div id="xixi" class="team">
+
+        <div class="card-top-btns">
+            <a href="Tournament.html#upcoming" class="card-back-btn">← Tournament</a>
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Xixi</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamxixi.jpeg" alt="Team Xixi">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Xixi</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>Valorant</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Xixi-X</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members Xixi -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#xixi"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Xixi-P</td>
+                    <td>Duelist</td>
+                </tr>
+
+                <tr>
+                    <td>Xixi-L</td>
+                    <td>Controller</td>
+                </tr>
+
+                <tr>
+                    <td>Xixi-X</td>
+                    <td>Initiator</td>
+                </tr>
+
+                <tr>
+                    <td>Xixi-Y</td>
+                    <td>Sentinel</td>
+                </tr>
+
+                <tr>
+                    <td>Xixi-Z</td>
+                    <td>Controller</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p> Runner-Up UTAR E-Sport Championship 2025</p>
+            <p> Runner-Up UTAR E-Sport Championship 2024</p>
+        </div>
+    </div>
+
+     <!--Team Tiger-->
+
+    <div id="tiger" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Tiger</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamtiger.jpeg" alt="Team Tiger">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Tiger</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>Honor Of King</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Tiger-Pro</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members Tiger -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#tiger"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Tiger-Zyro</td>
+                    <td>Clash Lane</td>
+                </tr>
+
+                <tr>
+                    <td>Tiger-Pro</td>
+                    <td>Jungler</td>
+                </tr>
+
+                <tr>
+                    <td>Tiger-Kiro</td>
+                    <td>Mid Lane</td>
+                </tr>
+
+                <tr>
+                    <td>Tiger-Vyn</td>
+                    <td>Farm Lane</td>
+                </tr>
+
+                <tr>
+                    <td>Tiger-Nox</td>
+                    <td>Support</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p> Champion Utar HOK Cup 2025</p>
+            <p> Champion Utar HOK Cup 2024</p>
+        </div>
+    </div>
+
+    <!--Team King-->
+
+    <div id="king" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team King</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamking.jpeg" alt="Team King">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team King</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>Counter-Strike : Global Offensive</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>King-Xero</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members King -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#king"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>King-Xero</td>
+                    <td>IGL</td>
+                </tr>
+
+                <tr>
+                    <td>King-Kaze</td>
+                    <td>Enter Frangger</td>
+                </tr>
+
+                <tr>
+                    <td>King-Ryx</td>
+                    <td>AWPer</td>
+                </tr>
+
+                <tr>
+                    <td>King-Zero</td>
+                    <td>Lurker</td>
+                </tr>
+
+                <tr>
+                    <td>King-Vexx</td>
+                    <td>Support</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p> Third Place Utar CS:GO Arena Masters 2025</p>
+        </div>
+    </div>
+    
+    <!--Team Diamond-->
+
+    <div id="diamond" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Diamond</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamdiamond.jpeg" alt="Team Diamond">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Diamond</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>Counter-Strike : Global Offensive</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Diamond-V</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members Diamond -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#diamond"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Diamond-L</td>
+                    <td>IGL</td>
+                </tr>
+
+                <tr>
+                    <td>Diamond-U</td>
+                    <td>Enter Frangger</td>
+                </tr>
+
+                <tr>
+                    <td>Diamond-T</td>
+                    <td>AWPer</td>
+                </tr>
+
+                <tr>
+                    <td>Diamond-V</td>
+                    <td>Lurker</td>
+                </tr>
+
+                <tr>
+                    <td>Diamond-W</td>
+                    <td>Support</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p> No Achievement Yet</p>
+        </div>
+    </div>
+
+     <!--Team Green-->
+
+    <div id="green" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Green</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamgreen.jpeg" alt="Team Green">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Green</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PlayerUnknown's Battlegrounds (PUBG)</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Green-Lime</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members Green -->
+
+        <div class="members">
+
+            <<h3>Team Members  <a href="player.html#green"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Green=Basil</td>
+                    <td>IGL</td>
+                </tr>
+
+                <tr>
+                    <td>Green-Olive</td>
+                    <td>Assault</td>
+                </tr>
+
+                <tr>
+                    <td>Green-Mint</td>
+                    <td>Sniper</td>
+                </tr>
+
+                <tr>
+                    <td>Green-Lime</td>
+                    <td>Scrout</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>Champion Campus League 2025</p>
+            <p>Champion Campus League 2024</p>
+            <p>Third Place Campus League 2023</p>
+        </div>
+    </div>
+
+     <!--Team Blue-->
+
+    <div id="blue" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Blue</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamblue.jpeg" alt="Team Blue">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Blue</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PlayerUnknown's Battlegrounds (PUBG)</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Sky Blue</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members Blue -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#blue"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Baby Blue</td>
+                    <td>IGL</td>
+                </tr>
+
+                <tr>
+                    <td>Berry Blue</td>
+                    <td>Assault</td>
+                </tr>
+
+                <tr>
+                    <td>Sky Blue</td>
+                    <td>Sniper</td>
+                </tr>
+
+                <tr>
+                    <td>Navy Blue</td>
+                    <td>Scrout</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>Runner-Up Campus League 2025</p>
+            <p>Third Place Campus League 2024</p>
+        </div>
+    </div>
+
+     <!--Team Red-->
+
+    <div id="red" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Red</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamred.jpeg" alt="Team Red">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Red</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PlayerUnknown's Battlegrounds (PUBG)</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Apple Red</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members Red -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#red"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Apple Red</td>
+                    <td>IGL</td>
+                </tr>
+
+                <tr>
+                    <td>Wine Red</td>
+                    <td>Assault</td>
+                </tr>
+
+                <tr>
+                    <td>Ruby Red</td>
+                    <td>Sniper</td>
+                </tr>
+
+                <tr>
+                    <td>Rose Red</td>
+                    <td>Scrout</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>No Achievement Yet</p>
+        </div>
+    </div>
+
+     <!--Team Purple-->
+
+    <div id="purple" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Purple</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teampurple.jpeg" alt="Team Purple">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Purple</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PlayerUnknown's Battlegrounds (PUBG)</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Lavender</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members Purple -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#purple"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Orchid</td>
+                    <td>Support</td>
+                </tr>
+
+                <tr>
+                    <td>Lilac</td>
+                    <td>Assault</td>
+                </tr>
+
+                <tr>
+                    <td>Lavender</td>
+                    <td>Sniper</td>
+                </tr>
+
+                <tr>
+                    <td>Grape</td>
+                    <td>Scrout</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>No Achievement Yet</p>
+        </div>
+    </div>
+
+    <!--Team Top-->
+
+    <div id="top" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Top</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamtop.jpeg" alt="Team Top">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Top</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PlayerUnknown's Battlegrounds (PUBG)</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Top-Light Blue</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members Top -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#top"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Top-Light Blue</td>
+                    <td>Support</td>
+                </tr>
+
+                <tr>
+                    <td>Top-Yellow</td>
+                    <td>Assault</td>
+                </tr>
+
+                <tr>
+                    <td>Top-Purple</td>
+                    <td>Sniper</td>
+                </tr>
+
+                <tr>
+                    <td>Top-Red</td>
+                    <td>Scrout</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>No Achievement Yet</p>
+        </div>
+    </div>
+
+    <!--Team Orange-->
+
+    <div id="orange" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Orange</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamorange.jpeg" alt="Team Orange">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Orange</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PlayerUnknown's Battlegrounds (PUBG)</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Ginger</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members Orange -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#orange"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Ginger</td>
+                    <td>Support</td>
+                </tr>
+
+                <tr>
+                    <td>Apricot</td>
+                    <td>Assault</td>
+                </tr>
+
+                <tr>
+                    <td>Fire</td>
+                    <td>Sniper</td>
+                </tr>
+
+                <tr>
+                    <td>Honey</td>
+                    <td>Scrout</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>No Achievement Yet</p>
+        </div>
+    </div>
+
+    <!--Team Grey-->
+
+    <div id="grey" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Grey</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamgrey.jpeg" alt="Team Grey">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Grey</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PlayerUnknown's Battlegrounds (PUBG)</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Dove Grey</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- Team Members Grey -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#grey"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Davr Grey</td>
+                    <td>Support</td>
+                </tr>
+
+                <tr>
+                    <td>Space Grey</td>
+                    <td>Assault</td>
+                </tr>
+
+                <tr>
+                    <td>Dove Grey</td>
+                    <td>Sniper</td>
+                </tr>
+
+                <tr>
+                    <td>Pastel Grey</td>
+                    <td>Scrout</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>No Achievement Yet</p>
+        </div>
+    </div>
+
+    <!--Team Black-->
+
+    <div id="black" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Black</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamblack.jpeg" alt="Team Black">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Black</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PlayerUnknown's Battlegrounds (PUBG)</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Pure Black</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <!-- Team Members Black -->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#black"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Role</th>
+                </tr>
+
+                <tr>
+                    <td>Rich Black</td>
+                    <td>Support</td>
+                </tr>
+
+                <tr>
+                    <td>Smokey Black</td>
+                    <td>Assault</td>
+                </tr>
+
+                <tr>
+                    <td>Warm Black</td>
+                    <td>Sniper</td>
+                </tr>
+
+                <tr>
+                    <td>Jet Black</td>
+                    <td>Scrout</td>
+                </tr>
+
+            </table>
+        </div>
+
+        <!-- Achievement -->
+
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>No Achievement Yet</p>
+        </div>
+    </div>
+
+    <!-- Team Dragon -->
+
+    <div id="dragon" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Dragon</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamdragon.jpeg" alt="Team Dragon">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Dragon</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PUBG + HOK</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Dragon-K</td>
+                </tr>
+            </table>
+
+        </div>
+
+        <!-- Team Members Dragon-->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#dragon"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>PUBG Role</th>
+                    <th>HOK Role</th>
+                </tr>
+
+                <tr></tr>
+
+                <tr>
+                    <td>Dragon-K</td>
+                    <td>Assault</td>
+                    <td>Jungler</td>
+                </tr>
+
+                <tr>
+                    <td>Dragon-L</td>
+                    <td>Support</td>
+                    <td>Support</td>
+                </tr>
+
+                <tr>
+                    <td>Dragon-P</td>
+                    <td>Sniper</td>
+                    <td>Mid Lane</td>
+                </tr>
+
+                <tr>
+                    <td>Dragon-Q</td>
+                    <td>Scout</td>
+                    <td>Clash Lane</td>
+                </tr>
+
+                <tr>
+                    <td>Dragon-X</td>
+                    <td></td>
+                    <td>Farm Lane</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Achievement -->
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>Runner-Up — Utar HOK Cup 2025</p>
+            <p>Third Place — PUBG Campus League 2025</p>
+            <p>Third Place — PUBG Campus League 2024</p>
+        </div>
+    </div>
+
+    <!-- Team Card -->
+
+    <div id="card" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Card</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamcard.jpeg" alt="Team Card">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Card</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PUBG + CS:GO</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Card-Club</td>
+                </tr>
+            </table>
+
+        </div>
+
+        <!-- Team Members Card-->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#card"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>PUBG Role</th>
+                    <th>CS:GO Role</th>
+                </tr>
+
+                <tr></tr>
+
+                <tr>
+                    <td>Card-Diamond</td>
+                    <td>Assault</td>
+                    <td>Entry Frangger</td>
+                </tr>
+
+                <tr>
+                    <td>Card-Ace</td>
+                    <td></td>
+                    <td>Support</td>
+                </tr>
+
+                <tr>
+                    <td>Card-Heart</td>
+                    <td>Sniper</td>
+                    <td>AWPer</td>
+                </tr>
+
+                <tr>
+                    <td>Card-Spade</td>
+                    <td>Scout</td>
+                    <td>Lurker</td>
+                </tr>
+
+                <tr>
+                    <td>Card-Club</td>
+                    <td>Assault</td>
+                    <td>IGL</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Achievement -->
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>No Achievement Yet</p>
+        </div>
+    </div>
+
+    <!-- Team Yellow -->
+
+    <div id="yellow" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Yellow</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamyellow.jpeg" alt="Team Yellow">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Yellow</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PUBG + Valorant</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Lemon Yellow</td>
+                </tr>
+            </table>
+
+        </div>
+
+        <!-- Team Members Yellow-->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#yellow"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>PUBG Role</th>
+                    <th>Valorant Role</th>
+                </tr>
+
+                <tr></tr>
+
+                <tr>
+                    <td>Lemon Yellow</td>
+                    <td>Assault</td>
+                    <td>Duelist</td>
+                </tr>
+
+                <tr>
+                    <td>Light Yellow</td>
+                    <td>Support</td>
+                    <td>Controller</td>
+                </tr>
+
+                <tr>
+                    <td>Mustard Yellow</td>
+                    <td>Sniper</td>
+                    <td>Sentinel</td>
+                </tr>
+
+                <tr>
+                    <td>Beige</td>
+                    <td></td>
+                    <td>Initiator</td>
+                </tr>
+
+                <tr>
+                    <td>Canary Yellow</td>
+                    <td>Assault</td>
+                    <td>Sentinel</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Achievement -->
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>Third Place Utar E-Sport Championship 2025</p>
+        </div>
+    </div>
+
+    <!-- Team Bear-->
+
+    <div id="bear" class="team">
+
+        <div class="card-top-btns">
+            <a href="Tournament.html#upcoming" class="card-back-btn">← Tournament</a>
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Bear</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teambear.jpeg" alt="Team Bear">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Bear</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PUBG + Valorant</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Bear-A</td>
+                </tr>
+            </table>
+
+        </div>
+
+        <!-- Team Members Bear-->
+
+        <div class="members">
+
+           <h3>Team Members  <a href="player.html#bear"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>PUBG Role</th>
+                    <th>Valorant Role</th>
+                </tr>
+
+                <tr></tr>
+
+                <tr>
+                    <td>Bear-C</td>
+                    <td>Assault</td>
+                    <td>Duelist</td>
+                </tr>
+
+                <tr>
+                    <td>Bear-A</td>
+                    <td>Support</td>
+                    <td>Controller</td>
+                </tr>
+
+                <tr>
+                    <td>Bear-B</td>
+                    <td>Sniper</td>
+                    <td>Sentinel</td>
+                </tr>
+
+                <tr>
+                    <td>Bear-D</td>
+                    <td></td>
+                    <td>Initiator</td>
+                </tr>
+
+                <tr>
+                    <td>Bear-E</td>
+                    <td>Assault</td>
+                    <td>Sentinel</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Achievement -->
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>No Achievement Yet</p>
+        </div>
+    </div>
+
+    <!--Team Ace-->
+
+    <div id="ace" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Ace</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamace.jpeg" alt="Team Ace">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Ace</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PUBG + CS:GO</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Ace-1</td>
+                </tr>
+            </table>
+
+        </div>
+
+        <!-- Team Members Ace-->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#ace"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>PUBG Role</th>
+                    <th>CS:GO Role</th>
+                </tr>
+
+                <tr></tr>
+
+                <tr>
+                    <td>Ace-1</td>
+                    <td>Assault</td>
+                    <td>IGL</td>
+                </tr>
+
+                <tr>
+                    <td>Ace-2</td>
+                    <td>Support</td>
+                    <td>Entry Frangger</td>
+                </tr>
+
+                <tr>
+                    <td>Ace-3</td>
+                    <td>Sniper</td>
+                    <td>AWPer</td>
+                </tr>
+
+                <tr>
+                    <td>Ace-4</td>
+                    <td></td>
+                    <td>Support</td>
+                </tr>
+
+                <tr>
+                    <td>Ace-5</td>
+                    <td>Assault</td>
+                    <td>Lurker</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Achievement -->
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>Champion Utar CS:GO Arena Masters 2025</p>
+        </div>
+    </div>
+
+   <!-- Team Mouse -->
+
+    <div id="mouse" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Mouse</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teammouse.jpeg" alt="Team Mouse">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Mouse</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PUBG + HOK</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Mouse-C</td>
+                </tr>
+            </table>
+
+        </div>
+
+        <!-- Team Members Mouse-->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#mouse"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>PUBG Role</th>
+                    <th>HOK Role</th>
+                </tr>
+
+                <tr></tr>
+
+                <tr>
+                    <td>Mouse-C</td>
+                    <td>Assault</td>
+                    <td>Jungler</td>
+                </tr>
+
+                <tr>
+                    <td>Mouse-V</td>
+                    <td>Support</td>
+                    <td>Support</td>
+                </tr>
+
+                <tr>
+                    <td>Mouse-N</td>
+                    <td>Sniper</td>
+                    <td>Mid Lane</td>
+                </tr>
+
+                <tr>
+                    <td>Mouse-M</td>
+                    <td>Scout</td>
+                    <td>Clash Lane</td>
+                </tr>
+
+                <tr>
+                    <td>Mouse-Q</td>
+                    <td></td>
+                    <td>Farm Lane</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Achievement -->
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>Third Place Utar HOK Cup 2025</p>
+        </div>
+    </div>
+
+     <!-- Team Lion -->
+
+    <div id="lion" class="team">
+
+        <div class="card-top-btns">
+            <a href="Tournament.html#upcoming" class="card-back-btn">← Tournament</a>
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Lion</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamlion.jpeg" alt="Team Lion">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Lion</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>Valorant + HOK</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Lion King</td>
+                </tr>
+            </table>
+
+        </div>
+
+        <!-- Team Members Lion-->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#lion"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>Valorant Role</th>
+                    <th>HOK Role</th>
+                </tr>
+
+                <tr></tr>
+
+                <tr>
+                    <td>Lion Gold</td>
+                    <td>Duelist</td>
+                    <td>Jungler</td>
+                </tr>
+
+                <tr>
+                    <td>Lion King</td>
+                    <td>Support</td>
+                    <td>Support</td>
+                </tr>
+
+                <tr>
+                    <td>Lion Big</td>
+                    <td>Controller</td>
+                    <td>Mid Lane</td>
+                </tr>
+
+                <tr>
+                    <td>Lion Small</td>
+                    <td>Initiator</td>
+                    <td>Clash Lane</td>
+                </tr>
+
+                <tr>
+                    <td>Lion Lion</td>
+                    <td>Sentinel</td>
+                    <td>Farm Lane</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Achievement -->
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>No Achievement Yet</p>
+        </div>
+    </div>
+
+    <!-- Team Star -->
+
+    <div id="star" class="team">
+
+        <div class="card-top-btns">
+            <a href="TeamRanking.html#gameranking" class="card-back-btn">← Team Ranking</a>
+        </div>
+
+        <h2>Team Star</h2>
+
+        <div class="teamInfo">
+
+            <img src="Images/teamstar.jpeg" alt="Team Star">
+
+            <table>
+                <tr>
+                    <td><b>Team Name</b></td>
+                    <td>:</td>
+                    <td>Team Star</td>
+                </tr>
+
+                <tr>
+                    <td><b>Game</b></td>
+                    <td>:</td>
+                    <td>PUBG + HOK + CS:GO</td>
+                </tr>
+
+                <tr>
+                    <td><b>Captain</b></td>
+                    <td>:</td>
+                    <td>Star-1</td>
+                </tr>
+            </table>
+
+        </div>
+
+        <!-- Team Members Star-->
+
+        <div class="members">
+
+            <h3>Team Members  <a href="player.html#star"><input class="button" type="button" value="Player Details"></a></h3>
+
+            <table border="1">
+
+                <tr>
+                    <th>Player</th>
+                    <th>PUBG Role</th>
+                    <th>HOK Role</th>
+                    <th>CS:GO Role</th>
+
+                </tr>
+
+                <tr></tr>
+
+                <tr>
+                    <td>Star-1</td>
+                    <td>Scrout</td>
+                    <td>Jungler</td>
+                    <td>Lurker</td>
+                </tr>
+
+                <tr>
+                    <td>Star-2</td>
+                    <td>Sniper</td>
+                    <td>Farm Lane</td>
+                    <td>AWPer</td>
+                </tr>
+
+                <tr>
+                    <td>Star-3</td>
+                    <td>Assault</td>
+                    <td>Mid Lane</td>
+                    <td>Entry Frangger</td>
+                </tr>
+
+                <tr>
+                    <td>Star-4</td>
+                    <td>IGL</td>
+                    <td>Clash Lane</td>
+                    <td>IGL</td>
+                </tr>
+
+                <tr>
+                    <td>Star-5</td>
+                    <td></td>
+                    <td>Support</td>
+                    <td>Support</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Achievement -->
+        <div class="achievement">
+            <h3>Achievements</h3>
+            <p>Runner-Up Utar CS:GO Arena Masters</p>
+        </div>
+    </div>
+
+</body>
+</html>

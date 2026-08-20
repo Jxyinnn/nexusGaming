@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Us</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #15264b;
+            color: white;
+            margin: 0;
+        }
+
+        .section {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /*member*/
+        .committee {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .member {
+            background-color: #374151 !important;
+            border: 1px solid #4b5563;
+            border-radius: 10px;
+            width: 300px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .member h3 {
+            color: #00e5ff;
+            margin-bottom: 8px;
+        }
+
+        .member p {
+            font-size: 14px;
+            margin: 5px;
+        }
+
+        /*game*/
+        /* Games */
+        .game-list {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .game {
+            background-color: #374151;
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: 1px solid #4b5563;
+        }
+
+        .game:hover {
+            background-color: #596d8f;
+        }
+    </style>
+
+    <!--Bootstrap CSS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!--Font Awesome Icons-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!--Bootstrap JavaScript-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top border-bottom border-warning shadow">
+        <div class="container">
+            <!--Logo, if active logo will go home page-->
+            <a class="navbar-brand fw-bold text-warning fs-3" href="home.html">
+                <i class="fa-solid fa-gamepad me-2"></i>NEXUS GAMING
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="aboutUs.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Tournament.html">Tournaments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="TeamRanking.html">Team Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guides.html">Game Guides</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Membership_contactus.html">Membership & Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content">
+        <header id="top" class="py-5 bg-black border-bottom border-secondary text-center">
+            <div class="container py-3">
+                <h1 class="display-4 fw-bold text-uppercase text-light">About Us</h1>
+            </div>
+        </header>
+    </div>
+
+    <div class="about-container pt-5 px-5 bg-black">
+        <!-- 1. About Our Club -->
+        <div class="section p-4 card bg-dark border-secondary ">
+            <h2 class=" fw-bold text-uppercase text-light border-start border-4 border-warning ps-3 mb-4">About Our Club
+            </h2>
+            <div class="text-light">
+                <p>
+                    Our E-sport Club is a student community that brings
+                    together gaming enthusiasts who share a passion for
+                    competitive gaming and teamwork.
+                </p>
+                <p>
+                    We provide students with opportunities to participate
+                    in tournaments, improve their gaming skills and build
+                    strong friendships through e-sports.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Our Mission -->
+    <div class="about-container pt-5 px-5 bg-black">
+        <div class="section p-4 card bg-dark border-secondary">
+            <h2 class="fw-bold text-uppercase text-light border-start border-4 border-warning ps-3 mb-4">Our Mission
+            </h2>
+            <div class="text-light">
+                <p>
+                    Our mission is to promote e-sports among students
+                    while developing teamwork, communication and
+                    competitive skills.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Committee Members -->
+    <div class="about-container pt-5 px-5 bg-black">
+        <div class="section p-4 card bg-dark border-secondary ">
+            <h2 class="fw-bold text-uppercase text-light border-start border-4 border-warning ps-3 mb-4">Committee
+                Members</h2>
+            <div class="committee">
+                <!-- Member 1 -->
+                <div class="member text-light card p-4 border-secondary">
+                    <h3>CHAN JIING XUEN</h3>
+                    <p>President</p>
+                    <p>jiingxuen@utar.my</p>
+                </div>
+                <!-- Member 2 -->
+                <div class="member text-light card p-4 border-secondary">
+                    <h3>JOH XIN YIN</h3>
+                    <p>Vice President</p>
+                    <p>xinyin@utar.my</p>
+                </div>
+                <!-- Member 3 -->
+                <div class="member text-light card p-4 border-secondary">
+                    <h3>NG YI ZE</h3>
+                    <p>Secretary</p>
+                    <p>yize@utar.my</p>
+                </div>
+                <!-- Member 4 -->
+                <div class="member text-light card p-4 border-secondary">
+                    <h3>YOW YU THONG</h3>
+                    <p>Treasurer</p>
+                    <p>yuthong@utar.my</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 4. What We Do -->
+    <div class="about-container pt-5 px-5 bg-black">
+        <div class="section p-4 card bg-dark border-secondary ">
+            <div class="text-light">
+                <h2 class="fw-bold text-uppercase text-light border-start border-4 border-warning ps-3 mb-4">What We Do
+                </h2>
+                <p>
+                    Our club organizes different activities throughout
+                    the year, including:
+                </p>
+                <ul>
+                    <li>E-sport tournaments</li>
+                    <li>Team training sessions</li>
+                    <li>Friendly matches</li>
+                    <li>Gaming community events</li>
+                    <li>Team building activities</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Our Games -->
+    <div class="about-container py-5 px-5 bg-black">
+        <div class="section p-4 card bg-dark border-secondary ">
+            <div class="text-light">
+                <div class="section">
+                    <h2 class="fw-bold text-uppercase text-light border-start border-4 border-warning ps-3 mb-4">Our
+                        Games</h2>
+                    <div class="game-list">
+                        <div class="game">
+                            Valorant
+                        </div>
+                        <div class="game">
+                            Mobile Legends
+                        </div>
+                        <div class="game">
+                            PUBG
+                        </div>
+                        <div class="game">
+                            League of Legends
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

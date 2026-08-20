@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Member Login</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+
+    <section class="login-section">
+
+        <div class="login-container">
+
+            <h1>Sign In</h1>
+            <p class="login-subtitle">Sign in to your account</p>
+
+         
+
+          
+            <div class="input-group">
+
+                <label for="username">Username</label>
+
+                <input type="text" id="username" placeholder="Enter username">
+
+            </div>
+
+
+         
+            <div class="input-group">
+
+                <label for="password">Password</label>
+
+                <input type="password" id="password" placeholder="Enter password">
+
+            </div>
+
+
+            <div class="login-buttons">
+
+                <button type="button" class="login-button" onclick="login()">
+                    Sign In
+                </button>
+
+            </div>
+
+            <p id="message"></p>
+
+            <div class="signup-link">
+                <span>Don't have an account?</span>
+                <button type="button" class="signup-link-button" onclick="showSignup()">
+                    Sign Up
+                </button>
+            </div>
+
+            <div id="signup-form" class="signup-form" style="display: none;">
+                <h2>Create Account</h2>
+
+                <div class="input-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" placeholder="Choose username">
+                </div>
+
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Choose password">
+                </div>
+
+                <div class="input-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" placeholder="Confirm password">
+                </div>
+
+                <div class="login-buttons">
+                    <button type="button" class="login-button" onclick="signup()">
+                        Create Account
+                    </button>
+                </div>
+
+                <p id="signup-message"></p>
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

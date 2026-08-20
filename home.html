@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nexus Gaming Esports Portal - The official university gaming community for tactical shooters, mobile arenas, and campus esports.">
+    <title>Nexus & Curtin Gaming Club | Home</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-xl navbar-dark bg-black sticky-top border-bottom border-danger shadow" aria-label="Main navigation">
+        <div class="container-fluid px-lg-5">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold text-danger fs-3" href="home.html">
+                <i class="fa-solid fa-gamepad me-2" aria-hidden="true"></i>NEXUS GAMING
+            </a>
+    
+            <!-- Mobile Toggle Button -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+    
+            <!-- Navigation Links -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-center mb-2 mb-lg-0 fw-semibold">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="home.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="aboutUs.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Tournament.html">Tournaments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="TeamRanking.html">Team Rankings</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guides.html">Game Guides</a></li>
+                    <li class="nav-item"><a class="nav-link" href="event.html">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Membership_contactus.html">Membership & Contact</a></li>
+                </ul>
+                <div class="ms-lg-3 mt-2 mt-lg-0">
+                    <a class="btn btn-outline-danger btn-sm" href="login.html"><i class="fa-solid fa-user-plus me-1" aria-hidden="true"></i> Join Club</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-banner" class="cookie-banner bg-black text-white p-3 border-bottom border-danger d-none fixed-top shadow-lg" role="region" aria-label="Cookie consent banner">
+        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between">
+            <p class="mb-2 mb-md-0 small">
+                <i class="fa-solid fa-cookie-bite text-warning me-2" aria-hidden="true"></i>
+                We use cookies to ensure you get the best experience on our gaming portal. By continuing, you accept our cookie policy.
+            </p>
+            <button id="accept-cookies-btn" class="btn btn-danger btn-sm px-4">Accept Cookies</button>
+        </div>
+    </div>
+
+    <!-- Welcome Banner (LocalStorage Demo) -->
+    <div id="welcome-banner" class="alert alert-danger alert-dismissible fade show text-center mb-0 rounded-0 d-none" role="alert">
+        <span id="welcome-message">Welcome to Nexus Gaming Club!</span>
+        <button type="button" class="btn-close" id="close-banner" data-bs-dismiss="alert" aria-label="Close welcome message"></button>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-center d-flex align-items-center justify-content-center text-white">
+        <div class="container py-5">
+            <span class="badge bg-danger fs-6 text-uppercase px-3 py-2 mb-3">Award-Winning Gaming Community</span>
+            <h1 class="display-2 fw-extrabold text-uppercase text-light">Where Every Gamer Belongs</h1>
+            <p class="lead text-light mb-4 max-w-75 mx-auto">
+                From 5v5 tactical shooter rounds to high-stakes mobile arenas — assemble your team, sharpen your skills, and rule the leaderboard together.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a class="btn btn-danger btn-lg px-4" href="login.html"><i class="fa-solid fa-user-plus me-2" aria-hidden="true"></i>Become a Member</a>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-lg px-4">
+                    <i class="fa-brands fa-discord me-2" aria-hidden="true"></i>Join Discord
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Who We Are -->
+    <section id="about" class="py-5 bg-black border-bottom border-secondary">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-md-6">
+                    <h2 class="fw-bold text-uppercase border-start border-4 border-danger ps-3 mb-3">More Than Just Games</h2>
+                    <p class="text-secondary">
+                        Inspired by top university social gaming clubs, Nexus Gaming provides a safe and inclusive space for all gamers. Whether you want to battle in high-stakes Valorant and CS:GO tournaments or chill with casual PUBG and HOK mobile matches, there is a spot for you.
+                    </p>
+                    
+                    <div class="d-flex gap-3 mt-4">
+                        <div class="p-3 bg-dark rounded border border-secondary text-center flex-fill">
+                            <h3 class="h4 text-warning mb-1"><i class="fa-solid fa-trophy" aria-hidden="true"></i> 2023</h3>
+                            <small class="text-secondary">Club of the Year</small>
+                        </div>
+                        <div class="p-3 bg-dark rounded border border-secondary text-center flex-fill">
+                            <h3 class="h4 text-danger mb-1"><i class="fa-solid fa-users" aria-hidden="true"></i> 2,500+</h3>
+                            <small class="text-secondary">Active Members</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Setup with RGB lighting and professional gaming peripherals" class="img-fluid rounded shadow border border-secondary" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Do -->
+    <section id="what-we-do" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold text-uppercase border-start border-4 border-danger ps-3 mb-5 d-inline-block">What We Do</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-dark text-light border-secondary h-100 pillar-card">
+                        <div class="card-body text-center p-4">
+                            <i class="fa-solid fa-desktop fs-1 text-danger mb-3" aria-hidden="true"></i>
+                            <h3 class="card-title h5 fw-bold">32-Hour LAN Parties</h3>
+                            <p class="card-text text-secondary small">Bring your rig to UniLAN for non-stop tactical 5v5 battles in Valorant and CS:GO on campus.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-dark text-light border-secondary h-100 pillar-card">
+                        <div class="card-body text-center p-4">
+                            <i class="fa-solid fa-mobile-screen-button fs-1 text-danger mb-3" aria-hidden="true"></i>
+                            <h3 class="card-title h5 fw-bold">Weekly Game Nights</h3>
+                            <p class="card-text text-secondary small">Free weekly drop-in sessions for mobile warriors to team up in Honor of Kings (HOK) and PUBG.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-dark text-light border-secondary h-100 pillar-card">
+                        <div class="card-body text-center p-4">
+                            <i class="fa-solid fa-bullseye fs-1 text-danger mb-3" aria-hidden="true"></i>
+                            <h3 class="card-title h5 fw-bold">Tactical & Squad Scrims</h3>
+                            <p class="card-text text-secondary small">Regular custom room matches, strategy sessions, and squad practice for CS:GO and PUBG.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-dark text-light border-secondary h-100 pillar-card">
+                        <div class="card-body text-center p-4">
+                            <i class="fa-solid fa-trophy fs-1 text-danger mb-3" aria-hidden="true"></i>
+                            <h3 class="card-title h5 fw-bold">Esports Tournaments</h3>
+                            <p class="card-text text-secondary small">Competitive campus leagues and prize pools for Valorant, PUBG, Honor of Kings (HOK), and CS:GO.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Announcements Section (REST API Call) -->
+    <section id="announcements" class="py-5 bg-black border-top border-bottom border-secondary">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                <h2 class="fw-bold text-uppercase border-start border-4 border-danger ps-3 mb-0">Live REST API Announcements</h2>
+                <button id="refresh-api-btn" class="btn btn-outline-danger btn-sm mt-2 mt-sm-0">
+                    <i class="fa-solid fa-rotate me-1" aria-hidden="true"></i> Refresh API Data
+                </button>
+            </div>
+            
+            <div class="row g-4" id="api-data-container">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-danger" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-2 text-secondary">Fetching dynamic announcements via REST API...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Rankings Section -->
+    <section id="rankings" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4 text-uppercase border-start border-4 border-danger ps-3 d-inline-block">Competitive Leaderboard</h2>
+            <div class="table-responsive shadow rounded border border-secondary">
+                <table class="table table-dark table-hover text-center align-middle mb-0">
+                    <thead class="table-danger text-uppercase">
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Team Name</th>
+                            <th scope="col">Primary Game</th>
+                            <th scope="col">W - L Record</th>
+                            <th scope="col">Club Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge bg-warning text-dark"><i class="fa-solid fa-crown" aria-hidden="true"></i> 1</span></td>
+                            <td><strong class="text-warning">Apex Predators</strong></td>
+                            <td>Valorant</td>
+                            <td>24 - 2</td>
+                            <td>1,250</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-secondary">2</span></td>
+                            <td><strong>Cyber Knights</strong></td>
+                            <td>PUBG</td>
+                            <td>20 - 5</td>
+                            <td>1,080</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge bg-danger">3</span></td>
+                            <td><strong>Wire Person</strong></td>
+                            <td>CS:GO</td>
+                            <td>18 - 6</td>
+                            <td>950</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="py-5 bg-black">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5 text-uppercase border-start border-4 border-danger ps-3 d-inline-block">Connect With Us</h2>
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6">
+                    <div class="card bg-dark text-light border-secondary p-4 rounded shadow">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fa-brands fa-discord fs-1 text-primary me-3" aria-hidden="true"></i>
+                            <div>
+                                <h3 class="h4 mb-0 fw-bold">Nexus Discord Server</h3>
+                                <span class="badge bg-success"><i class="fa-solid fa-circle me-1 fs-6" aria-hidden="true"></i> 1,420 Online Now</span>
+                            </div>
+                        </div>
+                        <p class="text-secondary small">Join voice channels, find duo partners, discuss game builds, or lurk in chat 24/7.</p>
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-100 fw-bold">
+                            <i class="fa-brands fa-discord me-2" aria-hidden="true"></i>Join Discord Hub
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card bg-dark text-light border-secondary p-4 rounded shadow text-center">
+                        <i class="fa-brands fa-twitch fs-1 text-danger mb-2" aria-hidden="true"></i>
+                        <h3 class="h4 fw-bold">Official Twitch Channel</h3>
+                        <p class="text-secondary small">Watch our weekly tournament finals and casual streams live on air.</p>
+                        <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="btn btn-outline-danger w-100 fw-bold">
+                            <i class="fa-solid fa-broadcast-tower me-2" aria-hidden="true"></i>Watch Live Stream
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Official Sponsors & Partners Section -->
+    <section id="sponsors" class="py-5 bg-dark border-top border-secondary">
+        <div class="container text-center">
+            <h2 class="fw-bold text-uppercase border-start border-4 border-danger ps-3 d-inline-block mb-4">Our Official Partners</h2>
+            <div class="row row-cols-2 row-cols-md-4 g-4 align-items-center justify-content-center mb-4">
+                <div class="col">
+                    <div class="p-3 bg-black rounded border border-secondary sponsor-card">
+                        <i class="fa-brands fa-redhat fs-1 text-danger" aria-hidden="true"></i>
+                        <h3 class="h6 mt-2 text-light mb-0">RED DRAGON GEAR</h3>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="p-3 bg-black rounded border border-secondary sponsor-card">
+                        <i class="fa-solid fa-microchip fs-1 text-info" aria-hidden="true"></i>
+                        <h3 class="h6 mt-2 text-light mb-0">CORE HARDWARE</h3>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="p-3 bg-black rounded border border-secondary sponsor-card">
+                        <i class="fa-solid fa-bolt fs-1 text-warning" aria-hidden="true"></i>
+                        <h3 class="h6 mt-2 text-light mb-0">VOLT ENERGY</h3>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="p-3 bg-black rounded border border-secondary sponsor-card">
+                        <i class="fa-solid fa-headset fs-1 text-success" aria-hidden="true"></i>
+                        <h3 class="h6 mt-2 text-light mb-0">AURA AUDIO</h3>
+                    </div>
+                </div>
+            </div>
+            <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#sponsorModal">
+                <i class="fa-solid fa-handshake me-1" aria-hidden="true"></i> Partner / Sponsor Us
+            </button>
+        </div>
+    </section>
+
+    <!-- Multi-Column Footer -->
+    <footer class="bg-black text-secondary pt-5 pb-3 border-top border-secondary">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-dark">
+                <!-- Column 1: Logo & Club Details -->
+                <div class="col-lg-5 col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fa-solid fa-gamepad text-danger fs-2 me-2" aria-hidden="true"></i>
+                        <h3 class="h4 text-light fw-bold mb-0">NEXUS ESPORTS</h3>
+                    </div>
+                    <p class="mb-1 text-light fw-bold">Nexus Games & Esports Club</p>
+                    <p class="mb-1 small">Registration No: UTAR-ESD-2026-0042</p>
+                    <p class="mb-1 small">Student Complex Block G, Universiti Tunku Abdul Rahman</p>
+                    <p class="mb-1 small">43000 Kajang, Selangor, Malaysia</p>
+                    <p class="mb-1 small"><i class="fa-solid fa-phone me-2 text-danger" aria-hidden="true"></i>+60 14-683 1876</p>
+                    <p class="mb-0 small"><i class="fa-solid fa-envelope me-2 text-danger" aria-hidden="true"></i>nexusesports@gmail.com</p>
+                </div>
+
+                <!-- Column 2: Get In Touch -->
+                <div class="col-lg-4 col-md-6">
+                    <h3 class="h5 text-light fw-bold mb-3">Get In Touch</h3>
+                    <p class="small mb-3">Stay connected with us to learn more about upcoming game nights, campus LAN events, and team tryouts.</p>
+                    <div class="fs-4 d-flex gap-3 text-light">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="text-secondary hover-danger" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="text-secondary hover-danger" aria-label="Discord"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+                        <a href="https://twitch.tv" target="_blank" rel="noopener noreferrer" class="text-secondary hover-danger" aria-label="Twitch"><i class="fa-brands fa-twitch" aria-hidden="true"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-secondary hover-danger" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <!-- Column 3: Quick Links -->
+                <div class="col-lg-3 col-md-12">
+                    <h3 class="h5 text-light fw-bold mb-3">Quick Links</h3>
+                    <ul class="list-unstyled footer-links small">
+                        <li class="mb-2"><a href="home.html" class="text-secondary text-decoration-none hover-danger">Home</a></li>
+                        <li class="mb-2"><a href="aboutUs.html" class="text-secondary text-decoration-none hover-danger">About Us</a></li>
+                        <li class="mb-2"><a href="Games.html" class="text-secondary text-decoration-none hover-danger">Games</a></li>
+                        <li class="mb-2"><a href="Tournament.html" class="text-secondary text-decoration-none hover-danger">Tournament</a></li>
+                        <li class="mb-2"><a href="TeamRanking.html" class="text-secondary text-decoration-none hover-danger">Team Rankings</a></li>
+                        <li class="mb-2"><a href="guides.html" class="text-secondary text-decoration-none hover-danger">Game Guides</a></li>
+                        <li class="mb-2"><a href="event.html" class="text-secondary text-decoration-none hover-danger">Events</a></li>
+                        <li class="mb-2"><a href="Membership_contactus.html" class="text-secondary text-decoration-none hover-danger">Membership & Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 small">
+                <p class="mb-2 mb-md-0">Copyright © 2026 Nexus Esports Club (UTAR-ESD-2026-0042)</p>
+                <p class="mb-0">Powered by Nexus Gaming Technology</p>
+            </div>
+        </div>
+    </footer>
+        
+    <!-- Sponsor Modal -->
+    <div class="modal fade" id="sponsorModal" tabindex="-1" aria-labelledby="sponsorModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-light border border-danger">
+                <div class="modal-header border-secondary">
+                    <h3 class="modal-title text-danger fw-bold h5" id="sponsorModalLabel"><i class="fa-solid fa-handshake me-2" aria-hidden="true"></i>Sponsorship Application</h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="sponsor-form">
+                        <div class="mb-3">
+                            <label for="sponsorBrand" class="form-label">Brand / Company Name</label>
+                            <input type="text" id="sponsorBrand" class="form-control bg-black text-light border-secondary" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sponsorEmail" class="form-label">Contact Email</label>
+                            <input type="email" id="sponsorEmail" class="form-control bg-black text-light border-secondary" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sponsorType" class="form-label">Sponsorship Type</label>
+                            <select id="sponsorType" class="form-select bg-black text-light border-secondary">
+                                <option>Hardware & Equipment Partner</option>
+                                <option>Tournament Prize Pool Sponsor</option>
+                                <option>Event Food & Beverage Partner</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 fw-bold">Submit Sponsorship Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts: jQuery, Bootstrap Bundle, Custom Script -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
